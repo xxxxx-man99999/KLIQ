@@ -1,75 +1,51 @@
-# Briar
+# KLIQ Lite App
 
-Briar is a messaging app designed for activists, journalists, and anyone else who needs a safe, easy and robust way to communicate.
+KLIQ is an experimental Android messenger built on [Briar](https://briarproject.org/). Messages are synchronised directly between devices, with no central message server.
 
-Unlike traditional messaging apps, Briar doesn't rely on a central server - messages are synchronized directly between the users' devices.
+> **Status: in development, not released.** KLIQ is not an official Briar release, is not endorsed by the Briar project, and has not had an independent security audit. Do not rely on it for high-risk communication.
 
-If the Internet's down, Briar can sync via Bluetooth or Wi-Fi, keeping information flowing in a crisis. If the Internet's up, Briar can sync via the Tor network, protecting users and their relationships from surveillance.
+## Where the code is
 
----
+The KLIQ app is developed on the [`kliq/final-gaps`](https://github.com/xxxxx-man99999/KLIQ/tree/kliq/final-gaps) branch. The `master` branch is still the Briar-based fork and does **not** contain the KLIQ app.
 
-## Experimental fork: low-bandwidth & cellular-aware communication
+The features below describe `kliq/final-gaps`.
 
-> **Independent research / experimental changes — not an official Briar release and not endorsed by the upstream project.**
+## Features
 
-This fork explores ways to make peer-to-peer communication more usable under weak or constrained mobile connectivity, with an emphasis on cellular-aware transfer behavior and Android.
+- **Messaging:** private chats, private groups (including photos), forums and blogs, plus voice messages.
+- **Stories:** photos, videos and music that expire after 24 hours, with private replies. Online music search uses Audius through Tor.
+- **Blogs:** image, video and music posts, with likes, comments and sharing.
+- **Transports:** Tor over the internet, or Bluetooth and Wi-Fi nearby.
+- **Slow networks:** Tor timing adapts to slow cellular connections, and online music downloads can resume.
+- **Post-quantum pairing:** hybrid ML-KEM-768 for nearby pairing, with an optional strict mode. Adding a contact by link or introduction uses classical cryptography only.
+- **Design:** KLIO visual identity, with English and Arabic strings for the new features.
 
-### Focus areas
+## Compatibility with Briar
 
-- Cellular-aware and low-bandwidth transfer-policy experiments
-- Android communication and voice-message improvements
-- ML-KEM-768 cryptographic primitive integration foundation (not a complete hybrid protocol integration)
-- Test notes, technical documentation, and upstream-oriented proposals
+KLIQ installs alongside Briar (application ID `app.kliq.lite`) and uses its own `kliq://` contact links. It is intended to be a separate network: do not expect KLIQ and Briar users to be able to connect. Much of the protocol and code is still derived from Briar.
 
-### Reported 2G device test
+## Build
 
-The developer reports a two-Android-device test in which the modified build exchanged:
+Requires Java 17 and Android SDK 37. Android 5.0 (API 21) or newer is needed to run the app.
 
-| Content | Reported outcome |
-|---|---|
-| Text messages | Successfully exchanged |
-| Images / files | Transfer reportedly succeeded |
-| Audio recordings | Transfer reportedly succeeded |
+```bash
+git clone --recursive -b kliq/final-gaps https://github.com/xxxxx-man99999/KLIQ.git
+cd KLIQ
+./gradlew :briar-android:assembleOfficialDebug
+```
 
-This is **qualitative, developer-reported evidence**, not a benchmark or independently reproduced result. The test record currently lacks full device/OS and carrier details, verified radio-mode evidence, payload sizes, elapsed times, trial counts, transfer logs, and APK/build identifiers. No comparative claim against upstream Briar is made.
+The APK is written to `briar-android/build/outputs/apk/official/debug/`.
 
-### Experiment documentation
+## Documentation
 
-- [Experiment overview](docs/low-bandwidth-experiment/README.md)
-- [Technical case study](docs/low-bandwidth-experiment/TECHNICAL_CASE_STUDY.md)
-- [Test report & reproducibility checklist](docs/low-bandwidth-experiment/TEST_REPORT.md)
-- [Experimental changelog](docs/low-bandwidth-experiment/CHANGELOG_EXPERIMENTAL.md)
-- [Draft upstream proposal](docs/low-bandwidth-experiment/UPSTREAM_PROPOSAL.md)
+- [Protocol architecture](https://github.com/xxxxx-man99999/KLIQ/blob/kliq/final-gaps/docs/KLIQ_PROTOCOL_ARCHITECTURE.md) (design record, not an audit)
+- [Distribution record and credits](https://github.com/xxxxx-man99999/KLIQ/blob/kliq/final-gaps/docs/KLIQ_DISTRIBUTION.md)
+- [Earlier low-bandwidth experiment](docs/low-bandwidth-experiment/README.md)
 
-### Project status
+## Testing on 2G
 
-The work is experimental and ongoing. Changes may be incomplete, may not be suitable for production, and are not guaranteed to preserve upstream behavior. Please review the relevant branches/commits and test carefully before using.
+An earlier experimental build was reported by the developer to exchange text, images, files and audio between two Android devices on 2G. This has not been independently reproduced or benchmarked, and it was not a test of the current KLIQ app. See the [test report](docs/low-bandwidth-experiment/TEST_REPORT.md).
 
----
+## Credits and licence
 
-## Download Briar
-
-[<img src="https://briarproject.org//img/fdroid_badge.png" width="240">](https://briarproject.org/fdroid)
-[<img src="https://briarproject.org/img/google_play_badge_web_generic.png" width="240">](https://play.google.com/store/apps/details?id=org.briarproject.briar.android)
-
-You can also [download the APK file](https://briarproject.org/apk) directly from our site.
-
-## Useful links
-
-- [Project website](https://briarproject.org/)
-- [Upstream source code](https://code.briarproject.org/briar/briar/tree/master)
-- [User manual](https://briarproject.org/manual/)
-- [Wiki](https://code.briarproject.org/briar/briar/-/wikis/home)
-- [Privacy policy](https://briarproject.org/privacy)
-
-## Reproducible builds
-
-We provide [docker images](https://code.briarproject.org/briar/briar-reproducer#briar-reproducer) to ease the task of verifying that the published APK binaries include nothing but our publicly available source code.
-
-You can either use those images or use them as a blueprint to build your own environment for reproduction.
-
-## Donate
-
-[![Donate using Liberapay](https://briarproject.org/img/liberapay.svg)](https://liberapay.com/Briar/donate)
-
-Bitcoin and BCH: 1NZCKkUCtJV2U2Y9hDb9uq8S7ksFCFGR6K
+KLIQ is derived from [Briar](https://code.briarproject.org/briar/briar). See [LICENSE.txt](LICENSE.txt) for the licence (GPL-3.0-or-later) and copyright notices.
