@@ -1,5 +1,7 @@
 package app.kliq.lite.android.conversation;
 
+import app.kliq.lite.android.fast.FastModeViewModel;
+import app.kliq.lite.android.util.FastMode;
 import app.kliq.lite.android.contact.BlockList;
 import app.kliq.lite.android.safety.Safety;
 import android.annotation.SuppressLint;
@@ -388,6 +390,12 @@ public class ConversationActivity extends BriarActivity
 			menu.findItem(R.id.action_set_alias).setEnabled(true);
 			menu.findItem(R.id.action_connect_via_bluetooth).setEnabled(true);
 		});
+		if (FastMode.isSupported()) {
+			MenuItem fast = menu.findItem(R.id.action_fast_mode);
+			fast.setVisible(true);
+			observeOnce(fastModeViewModel().isEnabled(contactId), this,
+					fast::setChecked);
+		}
 		// Show auto-delete menu item if feature is enabled
 		if (featureFlags.shouldEnableDisappearingMessages()) {
 			MenuItem item = menu.findItem(R.id.action_conversation_settings);
@@ -430,6 +438,9 @@ public class ConversationActivity extends BriarActivity
 			return true;
 		} else if (itemId == R.id.action_delete_all_messages) {
 			askToDeleteAllMessages();
+			return true;
+		} else if (itemId == R.id.action_fast_mode) {
+			toggleFastMode(item);
 			return true;
 		} else if (itemId == R.id.action_report_person) {
 			Safety.report(this, viewModel.getContactDisplayName().getValue());
@@ -923,6 +934,36 @@ public class ConversationActivity extends BriarActivity
 		builder.setNegativeButton(R.string.delete, okListener);
 		builder.setPositiveButton(R.string.cancel, null);
 		builder.show();
+	}
+
+	private FastModeViewModel fastModeViewModel() {
+		return new ViewModelProvider(this, viewModelFactory)
+				.get(FastModeViewModel.class);
+	}
+
+	private void toggleFastMode(MenuItem item) {
+		if (item.isChecked()) {
+			setFastMode(item, false);
+			return;
+		}
+		new MaterialAlertDialogBuilder(this, R.style.BriarDialogTheme)
+				.setTitle(R.string.fast_mode)
+				.setMessage(R.string.fast_mode_warning)
+				.setNegativeButton(R.string.cancel, null)
+				.setPositiveButton(R.string.fast_mode_enable,
+						(d, w) -> setFastMode(item, true))
+				.show();
+	}
+
+	private void setFastMode(MenuItem item, boolean enabled) {
+		observeOnce(fastModeViewModel().setEnabled(contactId, enabled), this,
+				result -> {
+					item.setChecked(result == FastModeViewModel.Result.ON);
+					if (result == FastModeViewModel.Result.NOT_READY) {
+						Toast.makeText(this, R.string.fast_mode_not_ready,
+								Toast.LENGTH_LONG).show();
+					}
+				});
 	}
 
 	private void askToBlockContact() {

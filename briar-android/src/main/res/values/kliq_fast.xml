@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="fast_mode">Fast connection (experimental)</string>
+	<string name="fast_mode_warning">Messages can go directly to this contact instead of through Tor. This contact may see your IP address, and public iroh relay servers can see your IP address and who you connect to. It only works if your contact turns it on too.</string>
+	<string name="fast_mode_enable">Turn on</string>
+	<string name="fast_mode_not_ready">Not available yet: your contact needs a version with fast mode, on Android 7 or newer, and must have connected since updating.</string>
+</resources>

@@ -1,5 +1,12 @@
 package app.kliq.lite.android;
 
+import app.kliq.lite.android.fast.IrohConstants;
+import app.kliq.lite.android.fast.IrohPluginFactory;
+import app.kliq.lite.android.util.FastMode;
+import org.briarproject.bramble.api.plugin.TorConstants;
+import java.util.HashMap;
+import java.util.concurrent.Executor;
+import org.briarproject.bramble.api.lifecycle.IoExecutor;
 import android.app.Application;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -76,7 +83,6 @@ import static android.content.Context.MODE_PRIVATE;
 import static android.os.Build.VERSION.SDK_INT;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
-import static java.util.Collections.singletonMap;
 import static org.briarproject.bramble.api.plugin.TorConstants.DEFAULT_CONTROL_PORT;
 import static org.briarproject.bramble.api.plugin.TorConstants.DEFAULT_SOCKS_PORT;
 import static app.kliq.lite.android.TestingConstants.IS_DEBUG_BUILD;
@@ -201,13 +207,22 @@ public class AppModule {
 	PluginConfig providePluginConfig(AndroidBluetoothPluginFactory bluetooth,
 			AndroidTorPluginFactory tor, AndroidLanTcpPluginFactory lan,
 			AndroidRemovableDrivePluginFactory drive,
-			MailboxPluginFactory mailbox, FeatureFlags featureFlags) {
+			MailboxPluginFactory mailbox, FeatureFlags featureFlags,
+			Application app, @IoExecutor Executor ioExecutor,
+			EventBus eventBus) {
 		@NotNullByDefault
 		PluginConfig pluginConfig = new PluginConfig() {
 
 			@Override
 			public Collection<DuplexPluginFactory> getDuplexFactories() {
-				return asList(bluetooth, tor, lan);
+				List<DuplexPluginFactory> duplex =
+						new ArrayList<>(asList(bluetooth, tor, lan));
+				// iroh needs Android 7
+				if (FastMode.isSupported()) {
+					duplex.add(new IrohPluginFactory(app, ioExecutor,
+							eventBus));
+				}
+				return duplex;
 			}
 
 			@Override
@@ -225,9 +240,16 @@ public class AppModule {
 
 			@Override
 			public Map<TransportId, List<TransportId>> getTransportPreferences() {
-				// Prefer LAN to Bluetooth
-				return singletonMap(BluetoothConstants.ID,
+				// Prefer LAN to Bluetooth and iroh, and iroh to Tor
+				Map<TransportId, List<TransportId>> preferences =
+						new HashMap<>();
+				preferences.put(BluetoothConstants.ID,
 						singletonList(LanTcpConstants.ID));
+				preferences.put(IrohConstants.ID,
+						singletonList(LanTcpConstants.ID));
+				preferences.put(TorConstants.ID,
+						singletonList(IrohConstants.ID));
+				return preferences;
 			}
 		};
 		return pluginConfig;

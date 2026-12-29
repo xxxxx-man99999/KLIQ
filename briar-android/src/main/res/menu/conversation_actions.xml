@@ -58,6 +58,12 @@
 				android:title="@string/block_contact"
 				app:showAsAction="never" />
 			<item
+				android:id="@+id/action_fast_mode"
+				android:title="@string/fast_mode"
+				android:checkable="true"
+				android:visible="false"
+				app:showAsAction="never" />
+			<item
 				android:id="@+id/action_report_person"
 				android:title="@string/report"
 				app:showAsAction="never" />

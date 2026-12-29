@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="fast_mode">اتصال سريع (تجريبي)</string>
+	<string name="fast_mode_warning">ممكن الرسائل تروح لهذا الصديق مباشرة بدل Tor. قد يرى صديقك عنوان IP الخاص بك، وسيرفرات relay العامة الخاصة بـ iroh ترى عنوانك ومع من تتصل. لا يعمل إلا إذا فعّله صديقك أيضًا.</string>
+	<string name="fast_mode_enable">تفعيل</string>
+	<string name="fast_mode_not_ready">غير متاح بعد: يحتاج صديقك إلى إصدار فيه الوضع السريع، وأندرويد 7 أو أحدث، وأن يكون اتصل بك بعد التحديث.</string>
+</resources>

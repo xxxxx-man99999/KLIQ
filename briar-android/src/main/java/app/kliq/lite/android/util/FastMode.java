@@ -3,7 +3,7 @@ package app.kliq.lite.android.util;
 import android.os.Build;
 
 /**
- * The optional direct connection over iroh. It is not wired up yet.
+ * The optional direct connection over iroh.
  */
 public class FastMode {
 
