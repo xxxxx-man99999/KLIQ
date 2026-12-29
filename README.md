@@ -53,29 +53,12 @@ The work is experimental and ongoing. Changes may be incomplete, may not be suit
 
 ---
 
-## Download Briar
+## KLIQ downloads and source
 
-[<img src="https://briarproject.org//img/fdroid_badge.png" width="240">](https://briarproject.org/fdroid)
-[<img src="https://briarproject.org/img/google_play_badge_web_generic.png" width="240">](https://play.google.com/store/apps/details?id=org.briarproject.briar.android)
+KLIQ is a modified version of Briar and is not an official Briar release.
 
-You can also [download the APK file](https://briarproject.org/apk) directly from our site.
+- [KLIQ releases](https://github.com/xxxxx-man99999/KLIQ/releases)
+- [KLIQ source code](https://github.com/xxxxx-man99999/KLIQ)
+- [Upstream Briar source](https://code.briarproject.org/briar/briar)
 
-## Useful links
-
-- [Project website](https://briarproject.org/)
-- [Upstream source code](https://code.briarproject.org/briar/briar/tree/master)
-- [User manual](https://briarproject.org/manual/)
-- [Wiki](https://code.briarproject.org/briar/briar/-/wikis/home)
-- [Privacy policy](https://briarproject.org/privacy)
-
-## Reproducible builds
-
-We provide [docker images](https://code.briarproject.org/briar/briar-reproducer#briar-reproducer) to ease the task of verifying that the published APK binaries include nothing but our publicly available source code.
-
-You can either use those images or use them as a blueprint to build your own environment for reproduction.
-
-## Donate
-
-[![Donate using Liberapay](https://briarproject.org/img/liberapay.svg)](https://liberapay.com/Briar/donate)
-
-Bitcoin and BCH: 1NZCKkUCtJV2U2Y9hDb9uq8S7ksFCFGR6K
+Licensed under GPL-3.0-or-later. See [LICENSE.txt](LICENSE.txt).

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="block_contact">حظر</string>
+	<string name="block_contact_message">سيتم حذف جهة الاتصال وإخفاء منشوراته ورسائله في المدونات والمجموعات والمنتديات المشتركة على هذا الجهاز. يمكنك إلغاء الحظر من الإعدادات.</string>
+	<string name="blocked_content">محتوى مخفي: مستخدم محظور</string>
+	<string name="blocked_users">المستخدمون المحظورون</string>
+	<string name="blocked_users_empty">لم تحظر أي شخص.</string>
+	<string name="unblock_user">إلغاء حظر %s</string>
+</resources>

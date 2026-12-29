@@ -28,6 +28,10 @@ import org.briarproject.briar.client.MessageTreeImpl;
 import org.briarproject.nullsafety.MethodsNotNullByDefault;
 import org.briarproject.nullsafety.ParametersNotNullByDefault;
 
+import javax.inject.Inject;
+
+import app.kliq.lite.R;
+import app.kliq.lite.android.contact.BlockList;
 import java.util.List;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicReference;
@@ -53,6 +57,7 @@ public abstract class ThreadListViewModel<I extends ThreadItem>
 			getLogger(ThreadListViewModel.class.getName());
 
 	protected final IdentityManager identityManager;
+	private BlockList blockList;
 	protected final AndroidNotificationManager notificationManager;
 	protected final SharingController sharingController;
 	protected final Executor cryptoExecutor;
@@ -175,8 +180,21 @@ public abstract class ThreadListViewModel<I extends ThreadItem>
 	 */
 	protected abstract void loadSharingContacts();
 
+	@Inject
+	public void setBlockList(BlockList blockList) {
+		this.blockList = blockList;
+	}
+
+	private void hideIfBlocked(I item) {
+		if (blockList.isBlocked(item.getAuthor().getId())) {
+			item.hide(getApplication().getString(R.string.blocked_content));
+		}
+	}
+
 	@UiThread
 	protected void setItems(LiveResult<List<I>> items) {
+		List<I> list = items.getResultOrNull();
+		if (list != null) for (I item : list) hideIfBlocked(item);
 		if (items.hasError()) {
 			this.items.setValue(items);
 		} else {
@@ -196,6 +214,7 @@ public abstract class ThreadListViewModel<I extends ThreadItem>
 	 */
 	@UiThread
 	protected void addItem(I item, boolean scrollToItem) {
+		hideIfBlocked(item);
 		// If items haven't loaded, we need to wait until they have.
 		// Since this was a R/W DB transaction, the load will pick up this item.
 		if (items.getValue() == null) return;

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="block_contact">Block</string>
+	<string name="block_contact_message">This removes the contact and hides their posts and messages in shared blogs, groups and forums on this device. You can unblock them in Settings.</string>
+	<string name="blocked_content">Hidden: blocked user</string>
+	<string name="blocked_users">Blocked users</string>
+	<string name="blocked_users_empty">You have not blocked anyone.</string>
+	<string name="unblock_user">Unblock %s</string>
+</resources>

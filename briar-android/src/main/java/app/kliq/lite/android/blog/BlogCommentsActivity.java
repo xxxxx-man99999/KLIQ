@@ -1,5 +1,6 @@
 package app.kliq.lite.android.blog;
 
+import app.kliq.lite.android.contact.BlockList;
 import androidx.appcompat.app.AlertDialog;
 import app.kliq.lite.api.android.AndroidNotificationManager;
 import android.content.Intent;
@@ -48,6 +49,8 @@ public class BlogCommentsActivity extends BriarActivity
 	private static final Logger LOG =
 			getLogger(BlogCommentsActivity.class.getName());
 
+	@Inject
+	BlockList blockList;
 	@Inject
 	BlogSocialManager blogSocialManager;
 	@Inject
@@ -149,6 +152,7 @@ public class BlogCommentsActivity extends BriarActivity
 			addLine(getString(R.string.blog_no_comments));
 		}
 		for (PostSocial.Comment c : social.getComments()) {
+			if (blockList.isBlocked(c.getAuthor().getId())) continue;
 			CharSequence date =
 					DateUtils.getRelativeTimeSpanString(c.getTimestamp());
 			String edited = c.isEdited() ?

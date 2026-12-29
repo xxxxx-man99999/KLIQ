@@ -1,5 +1,15 @@
 package app.kliq.lite.android.settings;
 
+import static java.util.logging.Logger.getLogger;
+import static java.util.logging.Level.WARNING;
+import app.kliq.lite.android.contact.BlockList;
+import java.util.concurrent.Executor;
+import java.util.Map;
+import java.util.List;
+import java.util.ArrayList;
+import org.briarproject.bramble.api.db.DbException;
+import org.briarproject.bramble.api.db.DatabaseExecutor;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -45,8 +55,13 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 	private static final String PREF_KEY_EXPLODE = "pref_key_explode";
 	private static final String PREF_KEY_MAILBOX = "pref_key_mailbox";
 
-	private static final String DOWNLOAD_URL = "https://github.com/xxxxx-man99999/briar/tree/kliq/independent-protocol-architecture";
+	private static final String DOWNLOAD_URL = "https://github.com/xxxxx-man99999/KLIQ/releases";
 
+	@Inject
+	BlockList blockList;
+	@Inject
+	@DatabaseExecutor
+	Executor dbExecutor;
 	@Inject
 	ViewModelProvider.Factory viewModelFactory;
 
@@ -68,6 +83,36 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 				.get(SettingsViewModel.class);
 	}
 
+	private void showBlockedUsers() {
+		List<Map.Entry<String, String>> users =
+				new ArrayList<>(blockList.getBlocked().entrySet());
+		MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(
+				requireContext(), R.style.BriarDialogTheme)
+				.setTitle(R.string.blocked_users)
+				.setNegativeButton(R.string.cancel, null);
+		if (users.isEmpty()) {
+			builder.setMessage(R.string.blocked_users_empty);
+		} else {
+			CharSequence[] names = new CharSequence[users.size()];
+			for (int i = 0; i < names.length; i++) {
+				names[i] = getString(R.string.unblock_user,
+						users.get(i).getValue());
+			}
+			builder.setItems(names, (dialog, which) -> {
+				String id = users.get(which).getKey();
+				dbExecutor.execute(() -> {
+					try {
+						blockList.unblock(id);
+					} catch (DbException e) {
+						getLogger(SettingsFragment.class.getName())
+								.log(WARNING, "Could not unblock", e);
+					}
+				});
+			});
+		}
+		builder.show();
+	}
+
 	@Override
 	public void onCreatePreferences(Bundle bundle, String s) {
 		addPreferencesFromResource(R.xml.settings);
@@ -82,6 +127,12 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 		} else {
 			prefAvatar.setVisible(false);
 		}
+
+		requireNonNull(findPreference("pref_key_blocked"))
+				.setOnPreferenceClickListener(preference -> {
+					showBlockedUsers();
+					return true;
+				});
 
 		Preference prefMailbox =
 				requireNonNull(findPreference(PREF_KEY_MAILBOX));

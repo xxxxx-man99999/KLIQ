@@ -178,6 +178,8 @@ public interface AndroidComponent
 
 	SettingsManager settingsManager();
 
+	app.kliq.lite.android.contact.BlockList blockList();
+
 	ContactExchangeManager contactExchangeManager();
 
 	KeyAgreementTask keyAgreementTask();

@@ -28,6 +28,9 @@ public abstract class ThreadItem implements MessageNode {
 	@Nullable
 	private byte[] image;
 
+	@Nullable
+	private String placeholder;
+
 	public ThreadItem(MessageId messageId, @Nullable MessageId parentId,
 			String text, long timestamp, Author author, AuthorInfo authorInfo,
 			boolean isRead) {
@@ -43,7 +46,7 @@ public abstract class ThreadItem implements MessageNode {
 
 	@Nullable
 	public byte[] getImage() {
-		return image;
+		return placeholder == null ? image : null;
 	}
 
 	public void setImage(@Nullable byte[] image) {
@@ -51,7 +54,15 @@ public abstract class ThreadItem implements MessageNode {
 	}
 
 	public String getText() {
-		return text;
+		return placeholder == null ? text : placeholder;
+	}
+
+	/**
+	 * Replaces the content of a message from a blocked author. The message
+	 * stays in the list so that replies keep their place.
+	 */
+	public void hide(String placeholder) {
+		this.placeholder = placeholder;
 	}
 
 	public int getLevel() {

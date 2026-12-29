@@ -1,5 +1,6 @@
 package app.kliq.lite.android.conversation;
 
+import app.kliq.lite.android.contact.BlockList;
 import android.annotation.SuppressLint;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -165,6 +166,8 @@ public class ConversationActivity extends BriarActivity
 	private static final int TRANSITION_DURATION_MS = 500;
 	private static final int ONBOARDING_DELAY_MS = 250;
 
+	@Inject
+	BlockList blockList;
 	@Inject
 	AndroidNotificationManager notificationManager;
 	@Inject
@@ -426,6 +429,9 @@ public class ConversationActivity extends BriarActivity
 			return true;
 		} else if (itemId == R.id.action_delete_all_messages) {
 			askToDeleteAllMessages();
+			return true;
+		} else if (itemId == R.id.action_block_person) {
+			askToBlockContact();
 			return true;
 		} else if (itemId == R.id.action_social_remove_person) {
 			askToRemoveContact();
@@ -913,6 +919,31 @@ public class ConversationActivity extends BriarActivity
 		builder.setNegativeButton(R.string.delete, okListener);
 		builder.setPositiveButton(R.string.cancel, null);
 		builder.show();
+	}
+
+	private void askToBlockContact() {
+		new MaterialAlertDialogBuilder(this, R.style.BriarDialogTheme)
+				.setTitle(R.string.block_contact)
+				.setMessage(R.string.block_contact_message)
+				.setNegativeButton(R.string.block_contact,
+						(dialog, which) -> blockContact())
+				.setPositiveButton(R.string.cancel, null)
+				.show();
+	}
+
+	private void blockContact() {
+		list.showProgressBar();
+		runOnDbThread(() -> {
+			try {
+				blockList.block(
+						contactManager.getContact(contactId).getAuthor());
+				contactManager.removeContact(contactId);
+			} catch (DbException e) {
+				logException(LOG, WARNING, e);
+			} finally {
+				finishAfterContactRemoved();
+			}
+		});
 	}
 
 	private void removeContact() {

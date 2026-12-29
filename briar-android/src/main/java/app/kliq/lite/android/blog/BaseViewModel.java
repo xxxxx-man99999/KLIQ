@@ -1,5 +1,8 @@
 package app.kliq.lite.android.blog;
 
+import javax.inject.Inject;
+import app.kliq.lite.R;
+import app.kliq.lite.android.contact.BlockList;
 import org.briarproject.briar.api.blog.BlogSocialManager;
 import android.app.Application;
 
@@ -46,6 +49,8 @@ import static org.briarproject.bramble.util.LogUtils.now;
 
 @NotNullByDefault
 abstract class BaseViewModel extends DbViewModel implements EventListener {
+
+	private BlockList blockList;
 
 	private static final Logger LOG = getLogger(BaseViewModel.class.getName());
 
@@ -94,6 +99,11 @@ abstract class BaseViewModel extends DbViewModel implements EventListener {
 		eventBus.removeListener(this);
 	}
 
+	@Inject
+	public void setBlockList(BlockList blockList) {
+		this.blockList = blockList;
+	}
+
 	@DatabaseExecutor
 	protected List<BlogPostItem> loadBlogPosts(Transaction txn, GroupId groupId)
 			throws DbException {
@@ -124,6 +134,16 @@ abstract class BaseViewModel extends DbViewModel implements EventListener {
 	protected BlogPostItem getItem(Transaction txn, BlogPostHeader h)
 			throws DbException {
 		String text;
+		if (blockList.isBlocked(h.getAuthor().getId())) {
+			String hidden = getApplication().getString(R.string.blocked_content);
+			if (h instanceof BlogCommentHeader) {
+				BlogCommentItem item =
+						new BlogCommentItem((BlogCommentHeader) h);
+				item.setText(hidden);
+				return item;
+			}
+			return new BlogPostItem(h, hidden);
+		}
 		if (h instanceof BlogCommentHeader) {
 			BlogCommentHeader c = (BlogCommentHeader) h;
 			BlogCommentItem item = new BlogCommentItem(c);

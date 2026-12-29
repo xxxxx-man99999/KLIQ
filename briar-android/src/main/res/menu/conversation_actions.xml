@@ -52,6 +52,10 @@
 				android:id="@+id/action_social_remove_person"
 				android:title="@string/delete_contact"
 				app:showAsAction="never" />
+			<item
+				android:id="@+id/action_block_person"
+				android:title="@string/block_contact"
+				app:showAsAction="never" />
 		</menu>
 	</item>
 
