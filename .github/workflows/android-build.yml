@@ -11,7 +11,7 @@ on:
 
 # Do not cancel a release build when another commit is pushed to the same branch.
 concurrency:
-  group: kliq-android-${{ github.workflow }}-${{ github.ref }}
+  group: kliq-android-${{ github.workflow }}-${{ github.sha }}
   cancel-in-progress: false
 
 permissions:
@@ -143,9 +143,3 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Diagnose Android dependency migration
-        if: failure()
-        shell: bash
-        run: |
-          ./gradlew --no-daemon :briar-android:dependencies --configuration officialReleaseRuntimeClasspath > "$RUNNER_TEMP/kliq-release-dependencies.txt" 2>&1 || true
-          tail -200 "$RUNNER_TEMP/kliq-release-dependencies.txt" || true
