@@ -24,6 +24,12 @@
 		app:fragment="app.kliq.lite.android.settings.NotificationsFragment"
 		app:icon="@drawable/ic_notifications" />
 
+	<SwitchPreferenceCompat
+		android:key="pref_key_data_saver"
+		android:defaultValue="false"
+		android:title="@string/data_saver_title"
+		android:summary="@string/data_saver_summary" />
+
 	<Preference
 		android:key="pref_key_mailbox"
 		android:title="@string/mailbox_settings_title"

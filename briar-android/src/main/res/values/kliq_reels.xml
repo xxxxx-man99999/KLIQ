@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="reels_title">Reels</string>
+	<string name="reels_empty">No videos yet. Videos posted in blogs you follow appear here.</string>
+	<string name="data_saver_title">Data Saver mode</string>
+	<string name="data_saver_summary">Videos play only when tapped, and videos you post are limited to 1 MiB. Videos from blogs you follow still sync.</string>
+	<string name="data_saver_too_big">Data Saver is on: choose a video up to 1 MiB.</string>
+</resources>

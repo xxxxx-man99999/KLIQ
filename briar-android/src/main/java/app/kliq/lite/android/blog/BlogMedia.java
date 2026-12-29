@@ -111,7 +111,7 @@ final class BlogMedia {
 	}
 
 	// Unlink before writing any bytes. The player duplicates the descriptor.
-	private static RandomAccessFile videoFile(Context ctx, byte[] data)
+	static RandomAccessFile videoFile(Context ctx, byte[] data)
 			throws IOException {
 		if (data.length < 12 || data.length > LIMIT || data[4] != 'f' ||
 				data[5] != 't' || data[6] != 'y' || data[7] != 'p')

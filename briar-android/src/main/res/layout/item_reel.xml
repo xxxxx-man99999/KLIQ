@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent">
+
+	<TextureView
+		android:id="@+id/reelVideo"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:layout_gravity="center" />
+
+	<TextView
+		android:id="@+id/reelHint"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_gravity="center"
+		android:text="@string/blog_play"
+		android:textColor="@android:color/white"
+		android:textSize="20sp" />
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_gravity="bottom"
+		android:background="#80000000"
+		android:orientation="vertical"
+		android:padding="8dp">
+
+		<TextView
+			android:id="@+id/reelAuthor"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:textColor="@android:color/white"
+			android:textStyle="bold" />
+
+		<TextView
+			android:id="@+id/reelText"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:ellipsize="end"
+			android:maxLines="3"
+			android:textColor="@android:color/white" />
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="horizontal">
+
+		<Button
+			android:id="@+id/reelLike"
+			style="@style/Widget.AppCompat.Button.Borderless"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:text="@string/blog_like"
+			android:textColor="@android:color/white" />
+		<Button
+			android:id="@+id/reelComment"
+			style="@style/Widget.AppCompat.Button.Borderless"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:text="@string/blog_comment"
+			android:textColor="@android:color/white" />
+		<Button
+			android:id="@+id/reelShare"
+			style="@style/Widget.AppCompat.Button.Borderless"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:text="@string/blog_share"
+			android:textColor="@android:color/white" />
+		<Button
+			android:id="@+id/reelReport"
+			style="@style/Widget.AppCompat.Button.Borderless"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:text="@string/report"
+			android:textColor="@android:color/white" />
+		</LinearLayout>
+	</LinearLayout>
+</FrameLayout>

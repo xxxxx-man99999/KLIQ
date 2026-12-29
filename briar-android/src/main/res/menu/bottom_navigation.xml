@@ -13,6 +13,10 @@
 		android:icon="@drawable/ic_forums_black_24dp"
 		android:title="@string/forums_button" />
 	<item
+		android:id="@+id/nav_btn_reels"
+		android:icon="@drawable/ic_reels"
+		android:title="@string/reels_title" />
+	<item
 		android:id="@+id/nav_btn_blogs"
 		android:icon="@drawable/blogs"
 		android:title="@string/blogs_button" />

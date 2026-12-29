@@ -157,6 +157,15 @@ public class WriteBlogPostActivity extends BriarActivity
 			try {
 				BlogMedia selected = start < 0 ? BlogMedia.read(this, uri)
 						: BlogMedia.readAudio(this, uri, start);
+				if (selected.video && selected.data.length > 1024 * 1024 &&
+						app.kliq.lite.android.util.DataSaver.isEnabled(this)) {
+					runOnUiThreadUnlessDestroyed(() -> {
+						showSelection(null);
+						Toast.makeText(this, R.string.data_saver_too_big,
+								Toast.LENGTH_LONG).show();
+					});
+					return;
+				}
 				runOnUiThreadUnlessDestroyed(() -> {
 					showSelection(selected);
 					if (selected.video) new androidx.appcompat.app.AlertDialog.Builder(this)

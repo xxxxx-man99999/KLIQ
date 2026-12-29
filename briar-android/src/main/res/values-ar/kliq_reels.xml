@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="reels_title">Reels</string>
+	<string name="reels_empty">لا توجد فيديوهات بعد. تظهر هنا الفيديوهات المنشورة في المدونات التي تتابعها.</string>
+	<string name="data_saver_title">وضع توفير البيانات</string>
+	<string name="data_saver_summary">لا يعمل الفيديو إلا عند الضغط، والحد الأقصى للفيديو الذي تنشره 1 ميجابايت. تظل فيديوهات المدونات التي تتابعها تتم مزامنتها.</string>
+	<string name="data_saver_too_big">توفير البيانات مفعّل: اختر فيديو لا يزيد عن 1 ميجابايت.</string>
+</resources>

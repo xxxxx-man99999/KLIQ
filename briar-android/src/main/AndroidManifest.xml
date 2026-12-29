@@ -332,6 +332,12 @@
 		</activity>
 
 		<activity
+			android:name="app.kliq.lite.android.blog.ReelsActivity"
+			android:exported="false"
+			android:label="@string/reels_title"
+			android:parentActivityName="app.kliq.lite.android.navdrawer.NavDrawerActivity" />
+
+		<activity
 			android:name="app.kliq.lite.android.blog.BlogCommentsActivity"
 			android:exported="false"
 			android:label="@string/blog_comments_title"

@@ -127,6 +127,8 @@ public interface ActivityComponent {
 	void inject(BlogActivity activity);
 	void inject(WriteBlogPostActivity activity);
 
+	void inject(app.kliq.lite.android.blog.ReelsActivity activity);
+
 	void inject(StoryComposerActivity activity);
 
 	void inject(StoryViewerActivity activity);

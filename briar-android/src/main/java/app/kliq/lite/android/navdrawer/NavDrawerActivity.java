@@ -196,6 +196,11 @@ public class NavDrawerActivity extends BriarActivity implements
 		navigation = findViewById(R.id.navigation);
 		bottomNavigation = findViewById(R.id.bottomNavigation);
 		bottomNavigation.setOnItemSelectedListener(item -> {
+			if (item.getItemId() == R.id.nav_btn_reels) {
+				startActivity(new Intent(this,
+						app.kliq.lite.android.blog.ReelsActivity.class));
+				return false;
+			}
 			loadFragment(item.getItemId());
 			navigation.setCheckedItem(item.getItemId());
 			return true;
