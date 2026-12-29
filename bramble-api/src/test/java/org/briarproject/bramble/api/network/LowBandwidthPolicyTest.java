@@ -35,8 +35,8 @@ public class LowBandwidthPolicyTest {
 		NetworkStatus wifi = new NetworkStatus(true, true, false);
 		assertEquals(oneMessage, AdaptiveTransfer.syncBatchCapacity(
 				twoG, oneMessage, normal));
-		assertEquals(normal, AdaptiveTransfer.syncBatchCapacity(
-				threeG, oneMessage, normal));
+		assertEquals(oneMessage + (normal - oneMessage) / 2,
+				AdaptiveTransfer.syncBatchCapacity(threeG, oneMessage, normal));
 		assertEquals(normal, AdaptiveTransfer.syncBatchCapacity(
 				wifi, oneMessage, normal));
 	}
