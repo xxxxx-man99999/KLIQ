@@ -45,10 +45,6 @@ jobs:
         if: ${{ !cancelled() }}
         run: ./gradlew --no-daemon --warning-mode all --continue :bramble-api:test :bramble-core:test :briar-api:test :briar-core:test
 
-      - name: Run Android unit tests
-        if: ${{ !cancelled() }}
-        run: ./gradlew --no-daemon :briar-android:testOfficialDebugUnitTest
-
       - name: Package KLIQ outputs and source
         run: |
           mkdir -p dist
@@ -62,3 +58,7 @@ jobs:
           name: kliq-android-build
           path: dist/
           if-no-files-found: error
+
+      - name: Run Android unit tests
+        if: ${{ !cancelled() }}
+        run: ./gradlew --no-daemon :briar-android:testOfficialDebugUnitTest
