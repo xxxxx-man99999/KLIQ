@@ -76,7 +76,7 @@ class SyncSessionFactoryImpl implements SyncSessionFactory {
 					maxLatency, streamWriter, recordWriter, networkManager);
 		} else {
 			return new SimplexOutgoingSession(db, eventBus, c, t,
-					maxLatency, streamWriter, recordWriter);
+					maxLatency, streamWriter, recordWriter, networkManager);
 		}
 	}
 
@@ -100,6 +100,7 @@ class SyncSessionFactoryImpl implements SyncSessionFactory {
 		SyncRecordWriter recordWriter =
 				recordWriterFactory.createRecordWriter(out);
 		return new DuplexOutgoingSession(db, dbExecutor, eventBus, clock, c, t,
-				maxLatency, maxIdleTime, streamWriter, recordWriter, priority);
+				maxLatency, maxIdleTime, streamWriter, recordWriter, priority,
+				networkManager);
 	}
 }
