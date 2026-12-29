@@ -79,6 +79,7 @@
 			app:itemIconTint="@color/kliq_nav"
 			app:itemTextColor="@color/kliq_nav"
 			app:itemIconSize="24dp"
+			app:itemActiveIndicatorStyle="@null"
 			app:elevation="2dp"
 			app:labelVisibilityMode="labeled"
 			app:layout_constraintBottom_toBottomOf="parent"

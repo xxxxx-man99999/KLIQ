@@ -6,6 +6,7 @@
 	<item
 		android:id="@+id/action_write_blog_post"
 		android:icon="@drawable/forum_item_create_white"
+		app:iconTint="?attr/colorControlNormal"
 		android:title="@string/blogs_write_blog_post"
 		app:showAsAction="always"/>
 

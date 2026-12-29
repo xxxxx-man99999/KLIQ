@@ -6,6 +6,7 @@
 	<item
 		android:id="@+id/action_import_file"
 		android:icon="@drawable/ic_add_white"
+		app:iconTint="?attr/colorControlNormal"
 		android:title="@string/blogs_rss_feeds_import_title"
 		app:showAsAction="never"/>
 

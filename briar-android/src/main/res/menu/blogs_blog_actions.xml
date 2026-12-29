@@ -7,6 +7,7 @@
 	<item
 		android:id="@+id/action_write_blog_post"
 		android:icon="@drawable/forum_item_create_white"
+		app:iconTint="?attr/colorControlNormal"
 		android:title="@string/blogs_write_blog_post"
 		android:visible="false"
 		app:showAsAction="ifRoom"
@@ -15,6 +16,7 @@
 	<item
 		android:id="@+id/action_blog_share"
 		android:icon="@drawable/social_share_white"
+		app:iconTint="?attr/colorControlNormal"
 		android:title="@string/blogs_sharing_share"
 		app:showAsAction="ifRoom"/>
 
@@ -26,6 +28,7 @@
 	<item
 		android:id="@+id/action_blog_delete"
 		android:icon="@drawable/action_delete_white"
+		app:iconTint="?attr/colorControlNormal"
 		android:title="@string/blogs_remove_blog"
 		android:enabled="false"
 		app:showAsAction="never"/>

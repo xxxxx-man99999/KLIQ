@@ -6,6 +6,7 @@
 	<item
 		android:id="@+id/action_group_reveal_onboarding"
 		android:icon="@drawable/ic_info_white"
+		app:iconTint="?attr/colorControlNormal"
 		android:title="@string/show_onboarding"
 		app:showAsAction="always"/>
 

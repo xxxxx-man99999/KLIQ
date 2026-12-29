@@ -6,6 +6,7 @@
 	<item
 		android:id="@+id/action_forum_share"
 		android:icon="@drawable/social_share_white"
+		app:iconTint="?attr/colorControlNormal"
 		android:title="@string/forum_share_button"
 		app:showAsAction="never"/>
 
@@ -17,6 +18,7 @@
 	<item
 		android:id="@+id/action_forum_delete"
 		android:icon="@drawable/action_delete_white"
+		app:iconTint="?attr/colorControlNormal"
 		android:title="@string/forum_leave"
 		app:showAsAction="never"/>
 

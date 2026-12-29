@@ -6,6 +6,7 @@
 	<item
 		android:id="@+id/action_send_report"
 		android:icon="@drawable/social_send_now_white"
+		app:iconTint="?attr/colorControlNormal"
 		android:title="@string/send_report"
 		app:showAsAction="always"/>
 

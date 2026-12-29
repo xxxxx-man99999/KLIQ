@@ -12,6 +12,7 @@
 	<item
 		android:id="@+id/action_group_invite"
 		android:icon="@drawable/ic_add_white"
+		app:iconTint="?attr/colorControlNormal"
 		android:title="@string/groups_invite_members"
 		android:visible="false"
 		app:showAsAction="never"
@@ -20,12 +21,14 @@
 	<item
 		android:id="@+id/action_group_member_list"
 		android:icon="@drawable/ic_group_white"
+		app:iconTint="?attr/colorControlNormal"
 		android:title="@string/groups_member_list"
 		app:showAsAction="never" />
 
 	<item
 		android:id="@+id/action_group_reveal"
 		android:icon="@drawable/ic_visibility_white"
+		app:iconTint="?attr/colorControlNormal"
 		android:title="@string/groups_reveal_contacts"
 		android:visible="false"
 		app:showAsAction="never"
@@ -34,6 +37,7 @@
 	<item
 		android:id="@+id/action_group_leave"
 		android:icon="@drawable/action_delete_white"
+		app:iconTint="?attr/colorControlNormal"
 		android:title="@string/groups_leave"
 		android:visible="false"
 		app:showAsAction="never"
@@ -42,6 +46,7 @@
 	<item
 		android:id="@+id/action_group_dissolve"
 		android:icon="@drawable/action_delete_white"
+		app:iconTint="?attr/colorControlNormal"
 		android:title="@string/groups_dissolve"
 		android:visible="false"
 		app:showAsAction="never"

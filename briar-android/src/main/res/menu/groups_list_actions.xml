@@ -6,6 +6,7 @@
 	<item
 		android:id="@+id/action_add_group"
 		android:icon="@drawable/ic_add_white"
+		app:iconTint="?attr/colorControlNormal"
 		android:title="@string/groups_create_group_title"
 		app:showAsAction="ifRoom"/>
 

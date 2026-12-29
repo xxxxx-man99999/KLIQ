@@ -2,14 +2,32 @@
 <resources xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
 
 	<style name="BriarToolbar" parent="Widget.Material3.Toolbar">
-		<item name="android:background">@drawable/klio_gradient</item>
-		<item name="titleTextColor">@color/briar_text_primary_inverse</item>
-		<item name="subtitleTextColor">@color/briar_text_secondary_inverse</item>
+		<item name="android:background">@color/window_background</item>
+		<item name="titleTextColor">@color/md_theme_onSurface</item>
+		<item name="titleTextAppearance">@style/BriarToolbarTitle</item>
+		<item name="subtitleTextColor">@color/nav_muted</item>
 		<item name="android:theme">@style/BriarToolbarTheme</item>
 		<item name="popupTheme">@style/PopupMenu</item>
 	</style>
 
+	<!-- For toolbars drawn over images or coloured screens -->
+	<style name="BriarToolbar.OnDark">
+		<item name="android:background">@drawable/klio_gradient</item>
+		<item name="titleTextColor">@color/briar_text_primary_inverse</item>
+		<item name="subtitleTextColor">@color/briar_text_secondary_inverse</item>
+		<item name="android:theme">@style/BriarToolbarTheme.OnDark</item>
+	</style>
+
+	<style name="BriarToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
+		<item name="android:textSize">24sp</item>
+		<item name="android:textStyle">bold</item>
+	</style>
+
 	<style name="BriarToolbarTheme">
+		<item name="colorControlNormal">@color/md_theme_onSurface</item>
+	</style>
+
+	<style name="BriarToolbarTheme.OnDark">
 		<item name="colorControlNormal">@color/briar_text_primary_inverse</item>
 	</style>
 
@@ -23,7 +41,7 @@
 		<item name="android:textSize">@dimen/text_size_medium</item>
 		<item name="android:padding">@dimen/margin_large</item>
 		<item name="android:minHeight">@dimen/button_size</item>
-		<item name="cornerRadius">18dp</item>
+		<item name="cornerRadius">8dp</item>
 	</style>
 
 	<style name="BriarButtonFlat" parent="Widget.Material3.Button.TextButton">
@@ -58,7 +76,7 @@
 		<item name="android:padding">@dimen/margin_large</item>
 		<item name="android:backgroundTint">@color/window_background</item>
 		<item name="android:minHeight">@dimen/button_size</item>
-		<item name="cornerRadius">18dp</item>
+		<item name="cornerRadius">8dp</item>
 	</style>
 
 	<style name="BriarButtonOutline.Negative" parent="BriarButtonOutline">

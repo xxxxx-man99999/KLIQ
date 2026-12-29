@@ -6,6 +6,7 @@
 	<item
 		android:id="@+id/action_delete"
 		android:icon="@drawable/action_delete_white"
+		app:iconTint="?attr/colorControlNormal"
 		android:title="@string/delete"
 		app:showAsAction="always"/>
 

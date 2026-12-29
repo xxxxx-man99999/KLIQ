@@ -1,5 +1,7 @@
 package app.kliq.lite.android.story;
 
+import android.widget.TextView;
+import com.google.android.material.button.MaterialButton;
 import org.briarproject.bramble.api.network.NetworkManager;
 import android.graphics.Bitmap;
 import android.media.MediaMetadataRetriever;
@@ -112,13 +114,15 @@ public class StoryComposerActivity extends BriarActivity {
 		button(form, R.string.story_search_music, this::askSearch);
 		title = field(form, R.string.story_title, InputType.TYPE_CLASS_TEXT);
 		artist = field(form, R.string.story_artist, InputType.TYPE_CLASS_TEXT);
+		label(form, R.string.story_start);
 		start = field(form, R.string.story_start, InputType.TYPE_CLASS_NUMBER);
+		label(form, R.string.story_length);
 		length = field(form, R.string.story_length,
 				InputType.TYPE_CLASS_NUMBER);
 		start.setText("0");
 		length.setText("15");
 		button(form, R.string.story_preview, this::updatePreview);
-		publish = button(form, R.string.story_publish, this::publish);
+		publish = button(form, R.string.story_publish, this::publish, true);
 		ScrollView scroll = new ScrollView(this);
 		scroll.addView(form);
 		root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 2));
@@ -126,15 +130,33 @@ public class StoryComposerActivity extends BriarActivity {
 	}
 
 	private Button button(LinearLayout parent, int text, Runnable action) {
-		Button b = new Button(this);
+		return button(parent, text, action, false);
+	}
+
+	private Button button(LinearLayout parent, int text, Runnable action,
+			boolean primary) {
+		MaterialButton b = primary ? new MaterialButton(this)
+				: new MaterialButton(this, null, com.google.android.material
+				.R.attr.materialButtonOutlinedStyle);
 		b.setText(text);
 		b.setAllCaps(false);
-		b.setMinHeight(getResources().getDimensionPixelSize(R.dimen.text_input_height));
+		float density = getResources().getDisplayMetrics().density;
+		b.setCornerRadius((int) (8 * density));
+		b.setMinHeight(getResources()
+				.getDimensionPixelSize(R.dimen.text_input_height));
 		b.setOnClickListener(v -> {
 			if (!busy) action.run();
 		});
-		parent.addView(b);
+		parent.addView(b, new LinearLayout.LayoutParams(-1, -2));
 		return b;
+	}
+
+	private void label(LinearLayout parent, int text) {
+		TextView t = new TextView(this);
+		t.setText(text);
+		t.setPadding(0, getResources()
+				.getDimensionPixelSize(R.dimen.margin_medium), 0, 0);
+		parent.addView(t);
 	}
 
 	private EditText field(LinearLayout parent, int hint, int inputType) {
