@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<color name="briar_primary">#501B66</color>
+	<color name="briar_primary">#5B1E75</color>
 	<color name="briar_accent">#FCD72E</color>
 
 	<color name="preference_category_background">@color/briar_night_950</color>
@@ -8,9 +8,9 @@
 	<color name="color_primary">@android:color/white</color>
 
 	<color name="msg_in">@color/briar_night_700</color>
-	<color name="msg_out">@color/briar_blue_600</color>
+	<color name="msg_out">@color/briar_primary</color>
 	<color name="notice_in">@color/briar_night_800</color>
-	<color name="notice_out">@color/briar_blue_800</color>
+	<color name="notice_out">@color/briar_primary</color>
 	<color name="msg_stroke">@color/msg_stroke_dark</color>
 
 	<color name="window_background">@color/briar_night_950</color>
@@ -33,8 +33,8 @@
 
 	<color name="md_theme_tertiary">#FCD72E</color>
 	<color name="md_theme_onTertiary">#280D35</color>
-	<color name="md_theme_tertiaryContainer">#805F04</color>
-	<color name="md_theme_onTertiaryContainer">#FFF3C4</color>
+	<color name="md_theme_tertiaryContainer">#6B5200</color>
+	<color name="md_theme_onTertiaryContainer">#FFF5CC</color>
 	<color name="md_theme_onBackground">#E0E4D2</color>
 	<color name="md_theme_onSurface">#E0E4D2</color>
 	<color name="md_theme_surfaceDim">@color/briar_night_700_new</color>
