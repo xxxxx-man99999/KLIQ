@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.View.OnClickListener;
 
+import app.kliq.lite.BuildConfig;
 import app.kliq.lite.R;
 import app.kliq.lite.android.Localizer;
 
@@ -41,7 +42,8 @@ public class ExpiredActivity extends AppCompatActivity
 
 	@Override
 	public void onClick(View v) {
-		Uri uri = Uri.parse("https://github.com/xxxxx-man99999/briar/tree/kliq/independent-protocol-architecture");
+		Uri uri = Uri.parse("https://github.com/xxxxx-man99999/KLIQ/tree/kliq-v"
+				+ BuildConfig.VERSION_NAME);
 		startActivity(new Intent(ACTION_VIEW, uri));
 		finish();
 	}

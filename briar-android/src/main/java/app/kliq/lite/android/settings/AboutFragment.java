@@ -65,8 +65,8 @@ public class AboutFragment extends Fragment {
 		briarChangelog = requireActivity().findViewById(R.id.BriarChangelog);
 		briarPrivacyPolicy =
 				requireActivity().findViewById(R.id.BriarPrivacyPolicy);
-		String repo = "https://github.com/xxxxx-man99999/briar/";
-		String ref = "kliq/independent-protocol-architecture";
+		String repo = "https://github.com/xxxxx-man99999/KLIQ/";
+		String ref = "kliq-v" + BuildConfig.VERSION_NAME;
 		briarWebsite.setText(R.string.kliq_credits);
 		briarWebsite.setOnClickListener(v -> new AlertDialog.Builder(requireContext())
 				.setTitle(R.string.kliq_credits).setMessage(R.string.kliq_notice)
