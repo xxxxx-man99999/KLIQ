@@ -128,11 +128,12 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 			prefAvatar.setVisible(false);
 		}
 
-		requireNonNull(findPreference("pref_key_blocked"))
-				.setOnPreferenceClickListener(preference -> {
-					showBlockedUsers();
-					return true;
-				});
+		Preference prefBlocked =
+				requireNonNull(findPreference("pref_key_blocked"));
+		prefBlocked.setOnPreferenceClickListener(preference -> {
+			showBlockedUsers();
+			return true;
+		});
 
 		Preference prefMailbox =
 				requireNonNull(findPreference(PREF_KEY_MAILBOX));
