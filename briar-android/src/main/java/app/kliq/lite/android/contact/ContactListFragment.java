@@ -3,6 +3,8 @@ package app.kliq.lite.android.contact;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -31,7 +33,9 @@ import org.briarproject.briar.api.blog.BlogManager;
 import org.briarproject.nullsafety.MethodsNotNullByDefault;
 import org.briarproject.nullsafety.ParametersNotNullByDefault;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Locale;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -95,6 +99,7 @@ public class ContactListFragment extends BaseFragment
 			c -> startActivity(
 					StoryViewerActivity.intent(requireContext(), c)));
 	private List<ContactListItem> contacts = Collections.emptyList();
+	private String searchQuery = "";
 	private BriarRecyclerView list;
 	private FloatingActionButton addContactButton;
 	@Nullable
@@ -136,6 +141,18 @@ public class ContactListFragment extends BaseFragment
 		View contentView = inflater.inflate(R.layout.fragment_contact_list,
 				container, false);
 
+		com.google.android.material.textfield.TextInputEditText searchInput =
+				contentView.findViewById(R.id.chatSearchInput);
+		searchInput.addTextChangedListener(new TextWatcher() {
+			@Override public void beforeTextChanged(CharSequence s, int start,
+					int count, int after) { }
+			@Override public void onTextChanged(CharSequence s, int start,
+					int before, int count) {
+					searchQuery = s.toString();
+					filterContacts();
+				}
+			@Override public void afterTextChanged(Editable s) { }
+		});
 		addContactButton = contentView.findViewById(R.id.speedDial);
 		contactActionsMenu = new PopupMenu(requireContext(), addContactButton);
 		contactActionsMenu.getMenuInflater().inflate(R.menu.contact_list_actions,
@@ -164,8 +181,8 @@ public class ContactListFragment extends BaseFragment
 		viewModel.getContactListItems()
 				.observe(getViewLifecycleOwner(), result -> {
 					result.onError(this::handleException).onSuccess(items -> {
-						adapter.submitList(items);
 						contacts = items;
+						filterContacts();
 						loadStories();
 					});
 				});
@@ -176,6 +193,21 @@ public class ContactListFragment extends BaseFragment
 				});
 
 		return contentView;
+	}
+
+	private void filterContacts() {
+		String query = searchQuery.trim().toLowerCase(Locale.ROOT);
+		if (query.isEmpty()) {
+			adapter.submitList(contacts);
+			return;
+		}
+		List<ContactListItem> filtered = new ArrayList<>();
+		for (ContactListItem item : contacts) {
+			String name = app.kliq.lite.android.util.UiUtils
+					.getContactDisplayName(item.getContact());
+			if (name.toLowerCase(Locale.ROOT).contains(query)) filtered.add(item);
+		}
+		adapter.submitList(filtered);
 	}
 
 	@Override

@@ -96,13 +96,13 @@ public class StoryViewerActivity extends BriarActivity {
 
 		LinearLayout root = new LinearLayout(this);
 		root.setOrientation(LinearLayout.VERTICAL);
-		root.setBackgroundColor(0xff0d141f);
+		root.setBackgroundColor(0xff151224);
 		root.setFitsSystemWindows(true);
 
 		header = new TextView(this);
 		header.setTextColor(0xffffffff);
 		int gap = getResources().getDimensionPixelSize(R.dimen.margin_medium);
-		header.setTextSize(17);
+		header.setTextSize(16);
 		header.setBackgroundResource(R.drawable.klio_gradient);
 		header.setPaddingRelative(2 * gap, 2 * gap, 2 * gap, 2 * gap);
 		root.addView(header);

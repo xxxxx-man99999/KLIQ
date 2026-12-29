@@ -10,6 +10,32 @@
 		android:orientation="vertical"
 		app:layout_behavior="app.kliq.lite.android.view.SnackbarAwareBehavior">
 
+		<com.google.android.material.textfield.TextInputLayout
+			android:id="@+id/chatSearchLayout"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginStart="16dp"
+			android:layout_marginTop="12dp"
+			android:layout_marginEnd="16dp"
+			android:layout_marginBottom="8dp"
+			android:hint="@string/search_chats"
+			app:boxBackgroundMode="filled"
+			app:boxBackgroundColor="@color/composer_fill"
+			app:boxStrokeWidth="0dp"
+			app:boxStrokeWidthFocused="0dp"
+			app:boxCornerRadiusTopStart="16dp"
+			app:boxCornerRadiusTopEnd="16dp"
+			app:boxCornerRadiusBottomStart="16dp"
+			app:boxCornerRadiusBottomEnd="16dp">
+			<com.google.android.material.textfield.TextInputEditText
+				android:id="@+id/chatSearchInput"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:singleLine="true"
+				android:imeOptions="actionSearch"
+				android:inputType="text" />
+		</com.google.android.material.textfield.TextInputLayout>
+
 		<LinearLayout
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"

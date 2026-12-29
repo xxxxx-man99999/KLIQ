@@ -44,7 +44,7 @@ class ContactListItemViewHolder extends ContactItemViewHolder<ContactListItem> {
 			picture.setClickable(false);
 		} else {
 			picture.setBorderWidth((int) (3 * dp));
-			picture.setBorderColor(unseen ? 0xffe1306c : 0xffb0b0b0);
+			picture.setBorderColor(unseen ? 0xff6246d8 : 0xffc8c3d6);
 			picture.setOnClickListener(v -> open.run());
 		}
 	}

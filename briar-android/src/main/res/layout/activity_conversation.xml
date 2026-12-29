@@ -6,17 +6,20 @@
 	android:layout_height="match_parent"
 	android:animateLayoutChanges="true"
 	android:orientation="vertical"
+	android:background="@color/window_background"
 	tools:context=".android.conversation.ConversationActivity">
 
 	<com.google.android.material.appbar.AppBarLayout
 		android:layout_width="match_parent"
-		android:layout_height="wrap_content">
+		android:layout_height="wrap_content"
+		android:background="@color/window_background">
 
 		<com.google.android.material.appbar.MaterialToolbar
 			android:id="@+id/toolbar"
 			style="@style/BriarToolbar"
 			android:layout_width="match_parent"
-			android:layout_height="wrap_content">
+			android:layout_height="64dp"
+			android:minHeight="64dp">
 
 			<LinearLayout
 				android:layout_width="wrap_content"
