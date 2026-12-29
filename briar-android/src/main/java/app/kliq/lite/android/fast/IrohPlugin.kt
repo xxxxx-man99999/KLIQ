@@ -252,12 +252,9 @@ internal class IrohPlugin(
     override fun eventOccurred(e: Event) {
         if (e is SettingsUpdatedEvent && e.namespace == id.string) {
             val s = e.settings
-            ioExecutor.execute {
-                synchronized(lock) {
-                    allowed = allowedNodes(s)
-                    update()
-                }
-            }
+            // Set here so quick toggles are applied in event order
+            allowed = allowedNodes(s)
+            ioExecutor.execute { synchronized(lock) { update() } }
         } else if (e is ContactRemovedEvent) {
             // Removing or blocking a contact also ends fast mode for them
             val s = Settings()

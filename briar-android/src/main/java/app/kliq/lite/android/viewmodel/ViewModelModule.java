@@ -45,4 +45,10 @@ public abstract class ViewModelModule {
 	abstract ViewModelProvider.Factory bindViewModelFactory(
 			ViewModelFactory viewModelFactory);
 
+	@dagger.Binds
+	@dagger.multibindings.IntoMap
+	@app.kliq.lite.android.viewmodel.ViewModelKey(
+			app.kliq.lite.android.fast.FastModeViewModel.class)
+	abstract androidx.lifecycle.ViewModel bindFastModeViewModel(
+			app.kliq.lite.android.fast.FastModeViewModel viewModel);
 }
