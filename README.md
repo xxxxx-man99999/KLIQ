@@ -6,13 +6,14 @@ KLIQ is an experimental Android messenger built on [Briar](https://briarproject.
 
 ## Features
 
-- **Messaging:** private chats, private groups (including photos), forums and blogs, plus voice messages.
+- **Messaging:** private chats, private groups (including photos), forums and blogs, plus voice messages and chat search.
 - **Stories:** photos, videos and music that expire after 24 hours, with private replies. Online music search uses Audius through Tor.
-- **Blogs:** image, video and music posts, with likes, comments and sharing.
+- **Blogs:** image, video and music posts, with likes, comments and sharing. Comments can be edited or deleted, with notifications for new ones.
+- **Blocking:** block a contact and hide their content on your device; unblock from Settings.
 - **Transports:** Tor over the internet, or Bluetooth and Wi-Fi nearby.
-- **Slow networks:** Tor timing adapts to slow cellular connections, and online music downloads can resume.
+- **Slow networks:** Tor timing adapts to slow cellular connections, and online music downloads can resume. Sync batch sizes and mailbox retries adapt to 2G and 3G.
 - **Post-quantum pairing:** hybrid ML-KEM-768 for nearby pairing, with an optional strict mode. Adding a contact by link or introduction uses classical cryptography only.
-- **Design:** KLIO visual identity, with English and Arabic strings for the new features.
+- **Design:** a redesigned interface with violet and gold KLIQ branding, with English and Arabic strings for the new features.
 
 ## Compatibility with Briar
 
@@ -29,6 +30,24 @@ cd KLIQ
 ```
 
 The APK is written to `briar-android/build/outputs/apk/official/debug/`.
+
+Run the tests:
+
+```bash
+./gradlew :bramble-api:test :bramble-core:test :briar-api:test :briar-core:test :briar-android:testOfficialDebugUnitTest
+```
+
+## Releases
+
+The current version is 0.1.4 (version code 5). The [Android build](https://github.com/xxxxx-man99999/KLIQ/actions/workflows/android-build.yml) workflow produces the `kliq-android-build` artifact, kept for 14 days:
+
+| File | Use |
+| --- | --- |
+| `kliq-google-play-release.aab` | Upload to Google Play |
+| `kliq-lite-release.apk` | Direct installation |
+| `kliq-lite-debug.apk` | Testing only |
+
+Signing in CI needs the repository secrets `KLIQ_KEYSTORE_BASE64`, `KLIQ_STORE_PASSWORD`, `KLIQ_KEY_ALIAS` and `KLIQ_KEY_PASSWORD`. The workflow fails without them.
 
 ## Documentation
 
