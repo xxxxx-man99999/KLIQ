@@ -3,6 +3,9 @@ package org.briarproject.bramble.mailbox;
 import org.briarproject.bramble.api.Cancellable;
 import org.briarproject.bramble.api.lifecycle.IoExecutor;
 import org.briarproject.bramble.api.system.TaskScheduler;
+import org.briarproject.bramble.api.network.AdaptiveTransfer;
+import org.briarproject.bramble.api.network.NetworkManager;
+import org.briarproject.bramble.api.network.NetworkStatus;
 import org.briarproject.nullsafety.NotNullByDefault;
 
 import java.util.concurrent.Executor;
@@ -22,14 +25,22 @@ class MailboxApiCallerImpl implements MailboxApiCaller {
 	private final TaskScheduler taskScheduler;
 	private final MailboxConfig mailboxConfig;
 	private final Executor ioExecutor;
+	private final NetworkManager networkManager;
+
+	MailboxApiCallerImpl(TaskScheduler taskScheduler,
+			MailboxConfig mailboxConfig, @IoExecutor Executor ioExecutor) {
+		this(taskScheduler, mailboxConfig, ioExecutor,
+				() -> new NetworkStatus(true, true, false));
+	}
 
 	@Inject
 	MailboxApiCallerImpl(TaskScheduler taskScheduler,
-			MailboxConfig mailboxConfig,
-			@IoExecutor Executor ioExecutor) {
+			MailboxConfig mailboxConfig, @IoExecutor Executor ioExecutor,
+			NetworkManager networkManager) {
 		this.taskScheduler = taskScheduler;
 		this.mailboxConfig = mailboxConfig;
 		this.ioExecutor = ioExecutor;
+		this.networkManager = networkManager;
 	}
 
 	@Override
@@ -55,6 +66,9 @@ class MailboxApiCallerImpl implements MailboxApiCaller {
 		private long retryIntervalMs =
 				mailboxConfig.getApiCallerMinRetryInterval();
 
+		@GuardedBy("lock")
+		private int retryAttempt = 0;
+
 		private Task(ApiCall apiCall) {
 			this.apiCall = apiCall;
 		}
@@ -75,9 +89,19 @@ class MailboxApiCallerImpl implements MailboxApiCaller {
 			if (apiCall.callApi()) {
 				synchronized (lock) {
 					if (cancelled) return;
+					NetworkStatus status = networkManager.getNetworkStatus();
+					long delay = retryIntervalMs;
+					if (status.isLowBandwidthCellular()) {
+						long adaptiveDelay = AdaptiveTransfer.retryDelayMs(
+								status, retryAttempt++);
+						delay = Math.min(mailboxConfig.getApiCallerMaxRetryInterval(),
+								Math.max(mailboxConfig.getApiCallerMinRetryInterval(),
+									adaptiveDelay));
+					}
 					scheduledTask = taskScheduler.schedule(this::callApi,
-							ioExecutor, retryIntervalMs, MILLISECONDS);
-					// Increase the retry interval each time we retry
+							ioExecutor, delay, MILLISECONDS);
+					// Keep the configured exponential fallback for non-cellular
+					// networks and as a ceiling when network conditions improve.
 					retryIntervalMs = min(
 							mailboxConfig.getApiCallerMaxRetryInterval(),
 							retryIntervalMs * 2);
