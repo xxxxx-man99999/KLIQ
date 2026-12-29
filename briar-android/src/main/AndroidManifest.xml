@@ -48,6 +48,9 @@
 		android:name="android.permission.HIDE_OVERLAY_WINDOWS"
 		tools:targetApi="31" />
 
+	<!-- iroh needs API 24; FastMode never loads it on older devices -->
+	<uses-sdk tools:overrideLibrary="computer.iroh.android" />
+
 	<application
 		android:name="app.kliq.lite.KliqApplicationImpl"
 		android:allowBackup="false"

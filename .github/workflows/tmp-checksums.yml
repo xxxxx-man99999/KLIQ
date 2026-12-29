@@ -1,0 +1,27 @@
+name: Temporary checksums
+
+on:
+  push:
+    branches:
+      - kliq/iroh
+
+permissions:
+  contents: read
+
+jobs:
+  checksums:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0" >/dev/null || true
+          ./gradlew --no-daemon --write-verification-metadata sha256 :briar-android:assembleOfficialDebug :briar-android:assembleOfficialRelease :briar-android:testOfficialDebugUnitTest
+      - if: always()
+        run: echo "PATCH_BEGIN"; git diff gradle/verification-metadata.xml | gzip -9 | base64; echo "PATCH_END"

@@ -169,6 +169,8 @@ dependencies {
 		exclude module: 'disklrucache' // when there's no disk cache, we can't accidentally use it
 	}
 	implementation 'org.nanohttpd:nanohttpd:2.3.1'
+	// Fast mode (experimental). Needs JDK 21 to build and Android 7 to run.
+	implementation 'computer.iroh:iroh-android:2.0.0'
 
 	annotationProcessor "com.google.dagger:dagger-compiler:${rootProject.ext.dagger_version}"
 	annotationProcessor "com.github.bumptech.glide:compiler:$glideVersion"

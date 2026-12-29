@@ -47,3 +47,9 @@
 
 # H2 database: keep H2 MVStore classes
 -keep class org.h2.mvstore.db.MVTableEngine
+
+# iroh and JNA are called from native code and by reflection
+-keep class computer.iroh.** { *; }
+-keep class com.sun.jna.** { *; }
+-keepclassmembers class * extends com.sun.jna.** { public *; }
+-dontwarn java.awt.**
