@@ -8,7 +8,7 @@ repositories {
 }
 
 dependencies {
-	testImplementation 'computer.iroh:iroh:1.2.0'
+	testImplementation 'computer.iroh:iroh:2.0.0'
 	testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0'
 	testImplementation 'org.jetbrains.kotlin:kotlin-test-junit5:2.2.21'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
