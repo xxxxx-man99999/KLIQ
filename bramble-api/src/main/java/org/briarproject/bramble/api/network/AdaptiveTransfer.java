@@ -20,8 +20,6 @@ public final class AdaptiveTransfer {
 			int singleMessageCapacity, int normalCapacity) {
 		if (status.getCellularNetworkType() == CellularNetworkType.G2)
 			return singleMessageCapacity;
-		if (status.getCellularNetworkType() == CellularNetworkType.G3)
-			return Math.max(singleMessageCapacity, normalCapacity / 2);
 		return normalCapacity;
 	}
 
