@@ -36,7 +36,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = 23)
+@Config(sdk = 28) // older SDKs cannot load the bundled fonts
 public class ChangePasswordActivityTest {
 
 	private ChangePasswordActivity changePasswordActivity;

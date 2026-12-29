@@ -24,7 +24,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.hamcrest.Matchers.not;
 
 @RunWith(AndroidJUnit4.class)
-@Config(sdk = 23)
+@Config(sdk = 28) // older SDKs cannot load the bundled fonts
 public class SetupActivityTest {
 
 	@Rule
