@@ -244,7 +244,6 @@
   <string name="qr_code_invalid">کد کیوآر نامعتبر می باشد</string>
   <string name="qr_code_too_old_1">کد QR که اسکن کرده‌اید مربوط به نسخه قدیمی KLIQ است.\n\nلطفا از مخاطب خود بخواهید به آخرین نسخه ارتقا دهد و سپس دوباره امتحان کنید.</string>
   <string name="qr_code_too_new_1">کد QR که اسکن کرده‌اید مربوط به نسخه جدیدتری از KLIQ است.\n\nلطفا به آخرین نسخه ارتقا دهید و سپس دوباره امتحان کنید.</string>
-  <string name="mailbox_qr_code_for_contact">@string/kliq_mailbox_unavailable</string>
   <string name="qr_code_format_unknown">کد QR که اسکن کرده اید برای افزودن مخاطب KLIQ نیست.\n\nلطفا کد QR نشان داده شده در صفحه مخاطب خود را اسکن کنید.</string>
   <string name="camera_error">خطای دوربین</string>
   <string name="connecting_to_device">اتصال به دستگاهu2026\</string>
@@ -622,8 +621,6 @@
   <!--Mailbox-->
   <string name="mailbox_settings_title">Mailbox</string>
   <string name="mailbox_setup_title">راه‌اندازی Mailbox</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">اشتراک لینک دانلود</string>
   <string name="mailbox_setup_button_scan">اسکن کد QR Mailbox</string>
   <string name="permission_camera_qr_denied_body">شما دسترسی به دوربین را رد کرده‌اید، اما اسکن کد QR مستلزم استفاده از دوربین است.\n\nلطفا دسترسی به دوربین را بدهید.</string>

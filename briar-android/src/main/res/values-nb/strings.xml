@@ -576,8 +576,6 @@
   <!--Mailbox-->
   <string name="mailbox_settings_title">Mailboks</string>
   <string name="mailbox_setup_title">Mailboks-innstillinger</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">Dele nedlastingslenke</string>
   <string name="mailbox_setup_button_scan">Skanne Mailboks-QR-kode</string>
   <string name="permission_camera_qr_denied_body">Du har forbudt tilgang til kameraet, men for å kunne skanne QR-koder kreves kameratilgang.\n\nVennligst vurder å gi tilgang.</string>

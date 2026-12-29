@@ -245,7 +245,6 @@
   <string name="qr_code_invalid">Le code QR est invalide</string>
   <string name="qr_code_too_old_1">Le code QR que vous avez balayé provient d’une version plus ancienne de KLIQ.\n\nDemandez à votre contact d’installer la version la plus récente de KLIQ, puis réessayez.</string>
   <string name="qr_code_too_new_1">Le code QR que vous avez balayé provient d’une version plus récente de KLIQ.\n\nInstallez la version la plus récente de KLIQ, puis réessayez.</string>
-  <string name="mailbox_qr_code_for_contact">@string/kliq_mailbox_unavailable</string>
   <string name="qr_code_format_unknown">Le code QR que vous avez balayé ne peut pas ajouter un contact KLIQ\n\nBalayez le code QR affiché sur l’écran de votre contact.</string>
   <string name="camera_error">Erreur de l’appareil photo</string>
   <string name="connecting_to_device">Connexion à l’appareil\u2026</string>
@@ -606,8 +605,6 @@
   <!--Mailbox-->
   <string name="mailbox_settings_title">Boite à messages</string>
   <string name="mailbox_setup_title">Paramètres de la Boite à messages</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">Partager le lien de téléchargement</string>
   <string name="mailbox_setup_button_scan">Balayer le code QR de Boite à messages</string>
   <string name="permission_camera_qr_denied_body">Vous avez refusé l’accès à l’appareil photo, mais le balayage d’un code QR de contacts exige de l’utiliser.\n\nEnvisagez d’y accorder l’accès.</string>

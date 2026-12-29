@@ -238,7 +238,6 @@ dhe s’mund të hapet me këtë version.\n\nJu lutemi, përmirësojeni me versi
   <string name="qr_code_invalid">Kodi QR është i pavlefshëm</string>
   <string name="qr_code_too_old_1">Kodi QR që keni skanuar vjen prej një versioni të vjetër të KLIQ-it.\n\nJu lutemi, kërkojini kontaktit tuaj ta përmirësojë me versionin më të ri dhe mandej riprovoni.</string>
   <string name="qr_code_too_new_1">Kodi QR që keni skanuar vjen prej një versioni më të ri të KLIQ-it.\n\nJu lutemi, përmirësojeni me versionin më të ri dhe mandej riprovoni.</string>
-  <string name="mailbox_qr_code_for_contact">@string/kliq_mailbox_unavailable</string>
   <string name="qr_code_format_unknown">Kodi QR që keni skanuar s’është menduar për shtim të një kontakti KLIQ.\n\nJu lutemi, skanoni kodin QR të shfaqur te ekrani i kontaktit tuaj.</string>
   <string name="camera_error">Gabim kamere</string>
   <string name="connecting_to_device">Po lidhet me pajisjen\u2026</string>
@@ -594,8 +593,6 @@ dhe s’mund të hapet me këtë version.\n\nJu lutemi, përmirësojeni me versi
   <!--Mailbox-->
   <string name="mailbox_settings_title">Kuti postare</string>
   <string name="mailbox_setup_title">Ujdisje kutie postare</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">Ndani Lidhje Shkarkimi</string>
   <string name="mailbox_setup_button_scan">Skanoni kod QR Kutie postare</string>
   <string name="permission_camera_qr_denied_body">Keni mohuar hyrjen te kamera, por skanimi i një kodi QR lyp përdorimin e kamerës.\n\nJu lutemi, shihni mundësinë e dhënies së hyrjes.</string>

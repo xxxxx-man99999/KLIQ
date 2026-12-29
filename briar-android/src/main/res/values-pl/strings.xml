@@ -249,7 +249,6 @@
   <string name="qr_code_invalid">Kod QR jest nieprawidłowy</string>
   <string name="qr_code_too_old_1">Zeskanowany kod QR pochodzi ze starszej wersji KLIQ.\n\nProszę poprosić Twój kontakt  o aktualizację do najnowszej wersji, a następnie spróbować ponownie.</string>
   <string name="qr_code_too_new_1">Zeskanowany kod QR pochodzi z nowszej wersji programu KLIQ.\n\nProszę zaktualizować go do najnowszej wersji, a następnie spróbować ponownie.</string>
-  <string name="mailbox_qr_code_for_contact">@string/kliq_mailbox_unavailable</string>
   <string name="qr_code_format_unknown">Zeskanowany kod QR nie jest przeznaczony do dodawania kontaktu z KLIQ.\n\nZeskanuj kod QR wyświetlany na ekranie kontaktu.</string>
   <string name="camera_error">Błąd aparatu</string>
   <string name="connecting_to_device">Łączenie z urządzeniem\u2026</string>
@@ -615,8 +614,6 @@
   <!--Mailbox-->
   <string name="mailbox_settings_title">Mailbox</string>
   <string name="mailbox_setup_title">Konfiguracja Mailbox</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">Udostępnij łącze pobierania</string>
   <string name="mailbox_setup_button_scan">Zeskanuj kod QR aplikacji Mailbox</string>
   <string name="permission_camera_qr_denied_body">Odmówiłeś dostępu do aparatu, ale zeskanowanie kodu QR wymaga użycia aparatu.\n\nRozważ przyznanie dostępu.</string>

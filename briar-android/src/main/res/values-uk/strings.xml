@@ -250,7 +250,6 @@
   <string name="qr_code_invalid">QR-код неправильний</string>
   <string name="qr_code_too_old_1">QR-код, який ви просканували, належить до старої версії KLIQ.\n\nПопросіть ваш контакт оновити програму до останньої версії, а потім спробуйте ще раз.</string>
   <string name="qr_code_too_new_1">QR-код, який ви просканували, належить до новішої версії KLIQ.\n\nПерейдіть на останню версію і спробуйте ще раз.</string>
-  <string name="mailbox_qr_code_for_contact">@string/kliq_mailbox_unavailable</string>
   <string name="qr_code_format_unknown">Просканований вами QR-код не призначений для додавання контакту KLIQ.\n\nБудь ласка, проскануйте QR-код, показаний на екрані вашого контакту.</string>
   <string name="camera_error">Помилка камери</string>
   <string name="connecting_to_device">З\'єднання з пристроєм\u2026</string>
@@ -616,8 +615,6 @@
   <!--Mailbox-->
   <string name="mailbox_settings_title">Mailbox</string>
   <string name="mailbox_setup_title">Налаштування Mailbox</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">Поширити посилання на завантаження</string>
   <string name="mailbox_setup_button_scan">Сканувати QR-код Mailbox</string>
   <string name="permission_camera_qr_denied_body">Ви заборонили доступ до камери, але камера потрібна для сканування QR-коду.\n\nБудь ласка, надайте доступ.</string>

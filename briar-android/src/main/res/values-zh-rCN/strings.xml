@@ -229,7 +229,6 @@
   <string name="qr_code_invalid">二维码无效</string>
   <string name="qr_code_too_old_1">您扫描的二维码来自旧版本的 KLIQ。\n\n请让您的联系人升级到最新版本，然后重试。</string>
   <string name="qr_code_too_new_1">您扫描的二维码来自新版本的 KLIQ。\n\n请升级到最新版本，然后重试。</string>
-  <string name="mailbox_qr_code_for_contact">@string/kliq_mailbox_unavailable</string>
   <string name="qr_code_format_unknown">你已经扫过的二维码不是用来添加 KLIQ 联系人的。\n\n请扫描显示在你联系人设备屏幕上的二维码。</string>
   <string name="camera_error">相机出错</string>
   <string name="connecting_to_device">正在连接至设备\u2026</string>
@@ -580,8 +579,6 @@
   <!--Mailbox-->
   <string name="mailbox_settings_title">Mailbox</string>
   <string name="mailbox_setup_title">Mailbox 设置</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">分享下载链接</string>
   <string name="mailbox_setup_button_scan">扫描 Mailbox 二维码</string>
   <string name="permission_camera_qr_denied_body">您拒绝了相机权限，但扫描二维码需要使用相机。\n\n请考虑授予访问权限。</string>

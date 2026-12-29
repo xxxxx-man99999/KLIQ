@@ -227,7 +227,6 @@
   <string name="qr_code_invalid">二維碼無效</string>
   <string name="qr_code_too_old_1">您所掃的二維碼已是舊版本\n\n 請通知您的聯絡人更新至最新版後再試試</string>
   <string name="qr_code_too_new_1">您所掃的二維碼為較新的版本\n\n 請更新至最新版後再試試</string>
-  <string name="mailbox_qr_code_for_contact">@string/kliq_mailbox_unavailable</string>
   <string name="qr_code_format_unknown">您所掃二維碼並非用於新增聯絡人\n\n 請確認這是您的聯絡人畫面上的二維碼</string>
   <string name="camera_error">相機出錯</string>
   <string name="connecting_to_device">正在連接至裝置\u2026</string>
@@ -578,8 +577,6 @@
   <!--Mailbox-->
   <string name="mailbox_settings_title">Mailbox</string>
   <string name="mailbox_setup_title">Mailbox 設置</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">分享下載鏈接</string>
   <string name="mailbox_setup_button_scan">掃描 Mailbox 二維碼</string>
   <string name="permission_camera_qr_denied_body">您限制了相機使用權限，但掃瞄二維碼必須用到相關 \n\n 請同意使用照片</string>

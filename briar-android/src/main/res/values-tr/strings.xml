@@ -237,7 +237,6 @@
   <string name="qr_code_invalid">Kare kod geçersiz</string>
   <string name="qr_code_too_old_1">Taradığınız kare kod eski bir KLIQ sürümünden geliyor.\n\nLütfen kişinize uygulamayı güncel sürümüne yükseltip yeniden denemesini söyleyin.</string>
   <string name="qr_code_too_new_1">Taradığınız kare kod daha yeni bir KLIQ sürümünden geliyor.\n\nLütfen uygulamayı güncel sürümüne yükseltip yeniden deneyin.</string>
-  <string name="mailbox_qr_code_for_contact">@string/kliq_mailbox_unavailable</string>
   <string name="qr_code_format_unknown">Taradığınız kare kod bir KLIQ kişisi eklemek için değil.\n\nLütfen kişi ekranında görüntülenen kare kodu tarayın.</string>
   <string name="camera_error">Kamera sorunu</string>
   <string name="connecting_to_device">Aygıt ile bağlantı kuruluyor\u2026</string>
@@ -593,8 +592,6 @@
   <!--Mailbox-->
   <string name="mailbox_settings_title">Mailbox</string>
   <string name="mailbox_setup_title">Mailbox kurulumu</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">İndirme bağlantısını paylaş</string>
   <string name="mailbox_setup_button_scan">Mailbox kare kodunu tarayın</string>
   <string name="permission_camera_qr_denied_body">Kameraya erişme izni vermemişsiniz. Ancak Mailbox kare kodunu taramak için kamerayı kullanmanız gerekiyor.\n\nLütfen kameraya erişme iznini vermeyi değerlendirin.</string>

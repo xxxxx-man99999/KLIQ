@@ -245,7 +245,6 @@
   <string name="qr_code_invalid">Codul QR este nevalid!</string>
   <string name="qr_code_too_old_1">Codul QR pe care l-ați scanat provine de la o versiune KLIQ mai veche.\n\nSolicitați contactului să actualizeze aplicația la cea mai recentă versiune, după care încercați din nou.</string>
   <string name="qr_code_too_new_1">Codul QR pe care l-ați scanat provine de la o versiune KLIQ mai nouă.\n\nActualizați aplicația la cea mai recentă versiune, după care încercați din nou.</string>
-  <string name="mailbox_qr_code_for_contact">@string/kliq_mailbox_unavailable</string>
   <string name="qr_code_format_unknown">Codul QR pe care l-ați scanat nu este menit pentru a adăuga un contact KLIQ.\n\nVă rugăm să scanați codul QR afișat pe ecranul contactului dumneavoastră.</string>
   <string name="camera_error">Eroare cameră</string>
   <string name="connecting_to_device">Se conectează la dispozitiv\u2026</string>
@@ -606,8 +605,6 @@
   <!--Mailbox-->
   <string name="mailbox_settings_title">Cutia poștală</string>
   <string name="mailbox_setup_title">Configurarea cutiei poștale</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">Partajați linkul de descărcare</string>
   <string name="mailbox_setup_button_scan">Scanați codul QR al cutiei poștale</string>
   <string name="permission_camera_qr_denied_body">Ați refuzat accesul la cameră, dar scanarea unui cod QR necesită utilizarea camerei.\n\nLuați în considerare acordarea accesului.</string>

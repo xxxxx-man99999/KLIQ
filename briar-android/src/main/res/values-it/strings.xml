@@ -245,7 +245,6 @@
   <string name="qr_code_invalid">Il codice QR non è valido</string>
   <string name="qr_code_too_old_1">Il codice QR che hai scansionato proviene da una versione più vecchia di KLIQ.\n\nChiedi al tuo contatto di aggiornare all\'ultima versione e poi riprova.</string>
   <string name="qr_code_too_new_1">Il codice QR che hai scansionato proviene da una versione più recente di KLIQ.\n\nAggiorna all\'ultima versione e poi riprova.</string>
-  <string name="mailbox_qr_code_for_contact">@string/kliq_mailbox_unavailable</string>
   <string name="qr_code_format_unknown">Il codice QR che hai scansionato non è fatto per l\'aggiunta di un contatto KLIQ.\n\nScansiona il codice QR mostrato nello schermo del tuo contatto.</string>
   <string name="camera_error">Errore fotocamera</string>
   <string name="connecting_to_device">Connessione al dispositivo\u2026</string>
@@ -606,8 +605,6 @@
   <!--Mailbox-->
   <string name="mailbox_settings_title">Casella postale</string>
   <string name="mailbox_setup_title">Impostazioni della casella postale</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">Condividi link di download</string>
   <string name="mailbox_setup_button_scan">Scansiona codice QR Mailbox</string>
   <string name="permission_camera_qr_denied_body">Hai negato l\'accesso alla fotocamera, ma la scansione di un codice QR ne richiede l\'utilizzo.\n\nPrendi in considerazione di consentirne l\'accesso.</string>

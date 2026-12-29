@@ -253,7 +253,6 @@
   <string name="qr_code_invalid">QR kód nie je platný</string>
   <string name="qr_code_too_old_1">QR kód, ktorý ste naskenovali, pochádza zo staršej verzie aplikácie KLIQ.\n\nProsím, požiadajte svoj kontakt o aktualizáciu na najnovšiu verziu a potom to skúste znova.</string>
   <string name="qr_code_too_new_1">QR kód, ktorý ste naskenovali, pochádza z novšej verzie aplikácie KLIQ.\n\nProsím, aktualizujte prosím na najnovšiu verziu a potom to skúste znova.</string>
-  <string name="mailbox_qr_code_for_contact">@string/kliq_mailbox_unavailable</string>
   <string name="qr_code_format_unknown">QR kód, ktorý ste naskenovali, nie je určený na pridanie kontaktu KLIQ.\n\nNaskenujte QR kód zobrazený na obrazovke kontaktu.</string>
   <string name="camera_error">Chyba kamery</string>
   <string name="connecting_to_device">Pripájanie k zariadeniu\u2026</string>
@@ -619,8 +618,6 @@
   <!--Mailbox-->
   <string name="mailbox_settings_title">Mailbox</string>
   <string name="mailbox_setup_title">Nastavenie Mailbox</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">Zdieľať odkaz na stiahnutie</string>
   <string name="mailbox_setup_button_scan">Naskenovať kód QR aplikácie Mailbox</string>
   <string name="permission_camera_qr_denied_body">Odmietli ste prístup ku kamere, ale skenovanie QR kódu vyžaduje použitie kamery.\n\nProsím, zvážte udelenie prístupu.</string>

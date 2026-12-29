@@ -234,7 +234,6 @@ Vänlige installera KLIQ på en nyare enhet.</string>
   <string name="qr_code_invalid">QR-koden är felaktig</string>
   <string name="qr_code_too_old_1">QR-koden som du har skannat kommer från en äldre version av KLIQ.\n\nVar vänlig och be din kontakt att uppgradera till den senaste versionen och försök sedan igen.</string>
   <string name="qr_code_too_new_1">QR-koden som du har skannat kommer från en äldre version av KLIQ.\n\nVänligen uppgradera till den senaste versionen och försök igen.</string>
-  <string name="mailbox_qr_code_for_contact">@string/kliq_mailbox_unavailable</string>
   <string name="camera_error">Kamerafel</string>
   <string name="connecting_to_device">Ansluter till enhet\u2026</string>
   <string name="authenticating_with_device">Autentiserar med enhet\u2026</string>
@@ -580,8 +579,6 @@ Vänlige installera KLIQ på en nyare enhet.</string>
   <!--Mailbox-->
   <string name="mailbox_settings_title">Mailbox</string>
   <string name="mailbox_setup_title">Mailbox-inställning</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">Dela hämtningslänk</string>
   <string name="mailbox_setup_button_scan">Skanna Mailbox QR-kod</string>
   <string name="permission_camera_qr_denied_body">Du har nekat åtkomst till kameran, men att skanna en QR-kod kräver användning av kameran.\n\nÖverväg att bevilja tillstånd.</string>

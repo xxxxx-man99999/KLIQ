@@ -647,8 +647,9 @@
   <!--Mailbox-->
   <string name="mailbox_settings_title">صندوق البريد</string>
   <string name="mailbox_setup_title">إعداد صندوق البريد</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
+  <string name="mailbox_setup_intro">يتيح صندوق البريد (Mailbox) لجهات اتصالك إرسال رسائل إليك أثناء عدم الاتصال بالإنترنت. سيتلقى صندوق البريد رسائلك ويخزنها حتى تتصل بالإنترنت.\n
+\nيمكنك تثبيت تطبيق KLIQ Mailbox على جهاز احتياطي. أبقِ جهازك متصلاً بمصدر الطاقة وشبكة Wi-Fi حتى يكون متصلاً بالإنترنت دائمًا.</string>
+  <string name="mailbox_setup_download">أولاً ثبّت تطبيق KLIQ Mailbox على جهاز أندرويد إضافي من https://github.com/xxxxx-man99999/kliq-mailbox/actions\n\nثم امسح الرمز الذي يظهر فيه.</string>
   <string name="mailbox_setup_download_link">مشاركة رابط التنزيل</string>
   <string name="mailbox_setup_button_scan">امسح رمز QR صندوق البريد</string>
   <string name="permission_camera_qr_denied_body">لقد رفضت الوصول إلى الكاميرا، ولكن مسح رمز QR يتطلب استخدام الكاميرا.\n\nيُرجى مراعاة منح حق الوصول.</string>

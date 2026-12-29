@@ -253,7 +253,6 @@
   <string name="qr_code_invalid">QR kodas yra neteisingas</string>
   <string name="qr_code_too_old_1">Jūsų nuskenuotas QR kodas yra iš senesnės KLIQ versijos.\n\nPaprašykite adresato, kad atnaujintų į naujausią versiją, o tuomet bandykite dar kartą.</string>
   <string name="qr_code_too_new_1">Jūsų nuskenuotas QR kodas yra iš naujesnės KLIQ versijos.\n\nAtnaujinkite į naujausią versiją, o tuomet bandykite dar kartą.</string>
-  <string name="mailbox_qr_code_for_contact">@string/kliq_mailbox_unavailable</string>
   <string name="qr_code_format_unknown">Jūsų nuskenuotas QR kodas nėra skirtas KLIQ adresato pridėjimui.\n\nNuskenuokite jūsų adresato ekrane rodomą QR kodą.</string>
   <string name="camera_error">Kameros klaida</string>
   <string name="connecting_to_device">Jungiamasi prie įrenginio\u2026</string>
@@ -619,8 +618,6 @@
   <!--Mailbox-->
   <string name="mailbox_settings_title">Pašto dėžutė</string>
   <string name="mailbox_setup_title">Pašto dėžutės sąranka</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">Bendrinti atsisiuntimo nuorodą</string>
   <string name="mailbox_setup_button_scan">Skenuoti pašto dėžutės QR kodą</string>
   <string name="permission_camera_qr_denied_body">Jūs uždraudėte prieigą prie kameros, tačiau norint skenuoti QR kodą, reikia naudoti kamerą.\n\nApsvarstykite galimybę sutekti prieigą prie kameros.</string>

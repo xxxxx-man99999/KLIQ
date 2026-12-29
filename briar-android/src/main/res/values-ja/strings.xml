@@ -223,7 +223,6 @@
   <string name="qr_code_invalid">QRコードが無効です</string>
   <string name="qr_code_too_old_1">読み取ったQRコードは、KLIQの古いバージョンから生じました。\n\n最新版へアップグレードしてもらって、もう一度お試しください。</string>
   <string name="qr_code_too_new_1">読み取ったQRコードは、新しいバージョンのKLIQから生じました。\n\n最新版にアップグレードしてから、もう一度お試しください。</string>
-  <string name="mailbox_qr_code_for_contact">@string/kliq_mailbox_unavailable</string>
   <string name="qr_code_format_unknown">読み取ったQRコードは、KLIQの連絡先を追加するために示されたものではありません。\n\nあなたの連絡先の画面上に表示されたQRコードを読み取ってください。</string>
   <string name="camera_error">カメラエラー</string>
   <string name="connecting_to_device">端末に接続中\u2026</string>
@@ -574,8 +573,6 @@
   <!--Mailbox-->
   <string name="mailbox_settings_title">メールボックス</string>
   <string name="mailbox_setup_title">メールボックスをセットアップ</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">ダウンロードリンクを共有</string>
   <string name="mailbox_setup_button_scan">メールボックスのQRコードを読み取る</string>
   <string name="permission_camera_qr_denied_body">あなたはカメラにアクセスすることを拒否しましたが、QRコードを読み取るには、カメラを使用する必要があります。\n\nアクセス権を付与することを考慮願います。</string>

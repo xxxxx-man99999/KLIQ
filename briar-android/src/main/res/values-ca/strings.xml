@@ -238,7 +238,6 @@ Així que l\'actualitzi li veureu una icona diferent .</string>
   <string name="qr_code_invalid">El codi QR és invàlid</string>
   <string name="qr_code_too_old_1">El codi QR que heu escanejat prové d\'una versió anterior del KLIQ.\n\nDemaneu al vostre contacte que actualitzi a la versió més recent i, a continuació, torneu-ho a provar.</string>
   <string name="qr_code_too_new_1">El codi QR que heu escanejat prové d\'una versió més recent del KLIQ.\n\nActualitzeu a la darrera versió i torneu-ho a provar.</string>
-  <string name="mailbox_qr_code_for_contact">@string/kliq_mailbox_unavailable</string>
   <string name="qr_code_format_unknown">El codi QR que heu escanejat no serveix per afegir un contacte del KLIQ.\n\nEscanejeu el codi QR que es mostra a la pantalla del vostre contacte.</string>
   <string name="camera_error">Error de la càmera</string>
   <string name="connecting_to_device">Connectant-se al dispositiu\u2026</string>
@@ -594,8 +593,6 @@ Així que l\'actualitzi li veureu una icona diferent .</string>
   <!--Mailbox-->
   <string name="mailbox_settings_title">Bústia</string>
   <string name="mailbox_setup_title">Configuració de la bústia</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">Comparteix l\'enllaç de baixada</string>
   <string name="mailbox_setup_button_scan">Escaneja el codi QR de la bústia</string>
   <string name="permission_camera_qr_denied_body">Heu denegat l\'accés a la càmera, però per escanejar un codi QR cal utilitzar-la.\n\nConsidereu concedir l\'accés.</string>

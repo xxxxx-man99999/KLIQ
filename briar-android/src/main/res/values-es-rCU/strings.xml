@@ -273,7 +273,6 @@ Por favor, pide a tu contacto que actualice a la última versión y vuelve a int
   <string name="qr_code_too_new_1">El código QR que has escaneado proviene de una versión más reciente de KLIQ.
 
 Por favor, actualiza a la última versión y vuelve a intentarlo.</string>
-  <string name="mailbox_qr_code_for_contact">@string/kliq_mailbox_unavailable</string>
   <string name="qr_code_format_unknown">El código QR que has escaneado no está destinado a agregar un contacto de KLIQ.
 
 Por favor, escanea el código QR que se muestra en la pantalla de tu contacto.</string>
@@ -666,8 +665,6 @@ Toca el icono + para importar uno</string>
   <!--Mailbox-->
   <string name="mailbox_settings_title">Buzón de correo</string>
   <string name="mailbox_setup_title">Configuración del buzón de correo</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">Compartir enlace de descarga</string>
   <string name="mailbox_setup_button_scan">Escanear código QR del buzón de correo</string>
   <string name="permission_camera_qr_denied_body">Has denegado el acceso a la cámara, pero escanear un código QR requiere usar la cámara.

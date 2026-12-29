@@ -245,7 +245,6 @@
   <string name="qr_code_invalid">El código QR no es válido</string>
   <string name="qr_code_too_old_1">El código QR que has escaneado procede de una versión antigua de KLIQ.\n\nPor favor, pide a tu contacto que actualice a la última versión y vuelve a intentarlo.</string>
   <string name="qr_code_too_new_1">El código QR que has escaneado proviene de una versión más reciente de KLIQ.\n\nPor favor, actualiza a la última versión y vuelve a intentarlo.</string>
-  <string name="mailbox_qr_code_for_contact">@string/kliq_mailbox_unavailable</string>
   <string name="qr_code_format_unknown">El código QR que ha escaneado no está destinado a agregar un contacto de KLIQ.\n\nPor favor, escanee el código QR que se muestra en la pantalla de su contacto.</string>
   <string name="camera_error">Error de cámara</string>
   <string name="connecting_to_device">Conectando al dispositivo\u2026</string>
@@ -606,8 +605,6 @@
   <!--Mailbox-->
   <string name="mailbox_settings_title">Buzón</string>
   <string name="mailbox_setup_title">Configuración del buzón</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">Compartir enlace de descarga</string>
   <string name="mailbox_setup_button_scan">Escanear código QR de Buzón</string>
   <string name="permission_camera_qr_denied_body">Has denegado el acceso a la cámara, pero para escanear un código QR se requiere el uso de la cámara.\n\nPor favor considera conceder el acceso.</string>

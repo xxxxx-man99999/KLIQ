@@ -237,7 +237,6 @@
   <string name="qr_code_invalid">QR কোড </string>
   <string name="qr_code_too_old_1">আপনি যে QR কোডটি স্ক্যান করেছেন তা KLIQ-এর একটি পুরানো ভার্সন থেকে এসেছে। \n\nঅনুগ্রহ করে আপনার কন্টাক্টকে সর্বশেষ ভার্সনে আপগ্রেড করতে বলুন এবং তারপর আবার চেষ্টা করুন।</string>
   <string name="qr_code_too_new_1">আপনি যে QR কোডটি স্ক্যান করেছেন তা KLIQ-এর একটি নতুন ভার্সন থেকে এসেছে। \n\nঅনুগ্রহ করে সর্বশেষ ভার্সনে আপগ্রেড করুন এবং তারপর আবার চেষ্টা করুন।</string>
-  <string name="mailbox_qr_code_for_contact">@string/kliq_mailbox_unavailable</string>
   <string name="qr_code_format_unknown">আপনি যে QR কোডটি স্ক্যান করেছেন তা KLIQ কন্টাক্ট যোগ করার জন্য নয়। \n\nদয়া করে আপনার কন্টাক্টের স্ক্রিনে প্রদর্শিত QR কোডটি স্ক্যান করুন।</string>
   <string name="camera_error">ক্যামেরার ত্রুটি</string>
   <string name="connecting_to_device">ডিভাইসে সংযোগ করা হচ্ছে\u2026</string>
@@ -593,8 +592,6 @@
   <!--Mailbox-->
   <string name="mailbox_settings_title">মেইল বক্স</string>
   <string name="mailbox_setup_title">মেইল বক্স সেটআপ</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">ডাউনলোড লিংক শেয়ার করুন</string>
   <string name="mailbox_setup_button_scan">মেইলবক্স QR কোড স্ক্যান করুন</string>
   <string name="permission_camera_qr_denied_body">আপনি ক্যামেরা অ্যাক্সেস প্রত্যাখ্যান করেছেন, QR কোড স্ক্যান করতে ক্যামেরা ব্যবহার জরুরী। \n\nঅনুগ্রহ করে অ্যাক্সেস প্রদান করুন।</string>

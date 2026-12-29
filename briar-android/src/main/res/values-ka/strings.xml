@@ -575,8 +575,6 @@
   <!--Mailbox-->
   <string name="mailbox_settings_title">საფოსტო ყუთი</string>
   <string name="mailbox_setup_title">საფოსტო ყუთის დაყენება</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">ჩამოტვირთვის ბმულის გაზიარება</string>
   <string name="mailbox_setup_button_scan">საფოსტო ყუთის QR კოდის სკანირება</string>
   <string name="permission_camera_qr_denied_body">თქვენ უარყავით კამერაზე წვდომა, მაგრამ QR კოდის სკანირებისთვის საჭიროა კამერის გამოყენება.\n\nგთხოვთ, განიხილოთ წვდომის მინიჭება.</string>

@@ -596,7 +596,6 @@ Vigyázat: Ez végleg törli az identitásait, kapcsolatait és üzeneteit</stri
   <!--Mailbox-->
   <string name="mailbox_settings_title">Postafiók</string>
   <string name="mailbox_setup_title">Postafiók beàllítàsa</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">Letöltési link megosztása</string>
   <string name="mailbox_setup_button_scan">Olvassa be a postafiók QR-kódját</string>
   <string name="permission_camera_qr_denied_body">Megtagadta a hozzáférést a kamerához, de a QR-kód beolvasásához a kamera használata szükséges. Kérjük, fontolja meg a hozzáférés megadását.</string>

@@ -228,7 +228,6 @@
   <string name="qr_code_invalid">ဒီ QR ကုဒ်သည် အသုံးပြုလို့ မဆီလျော်ပါ</string>
   <string name="qr_code_too_old_1">သင်စကင်ဖတ်ထားသော QR ကုဒ်သည် KLIQ ဗားရှင်းအဟောင်းမှ လာပါသည်။\n\nကျေးဇူးပြုပြီး နောက်ဆုံးဗားရှင်းသို့ အဆင့်မြှင့်ရန် သင့်အဆက်အသွယ်ကို တောင်းဆိုပြီး ထပ်စမ်းကြည့်ပါ။</string>
   <string name="qr_code_too_new_1">သင်စကင်ဖတ်ထားသော QR ကုဒ်သည် KLIQ ဗားရှင်းအသစ်မှ လာပါသည်။\n\nကျေးဇူးပြု၍ နောက်ဆုံးဗားရှင်းသို့ အဆင့်မြှင့်တင်ပြီးနောက် ထပ်စမ်းကြည့်ပါ။</string>
-  <string name="mailbox_qr_code_for_contact">@string/kliq_mailbox_unavailable</string>
   <string name="qr_code_format_unknown">သင်စကင်ဖတ်ထားသော QR ကုဒ်သည် KLIQ အဆက်အသွယ်ကို ထည့်ရန်အတွက် ရည်ရွယ်ခြင်းမဟုတ်ပါ။\n\nသင့်အဆက်အသွယ်၏မျက်နှာပြင်တွင်ပြသထားသည့် QR ကုဒ်ကို စကင်န်ဖတ်ပါ။</string>
   <string name="camera_error">ကင်မရာ ပြဿနာ</string>
   <string name="connecting_to_device">ဤစက်ပစ္စည်း \u2026 နှင့် ချိတ်ဆက်နေပါသည်</string>
@@ -580,8 +579,6 @@
   <!--Mailbox-->
   <string name="mailbox_settings_title">စာတိုက်ပုံး</string>
   <string name="mailbox_setup_title">စာတိုက်ပုံး စနစ်ထည့်သွင်းခြင်း</string>
-  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
-  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">ဒေါင်းလုဒ်လင့်ခ်ကို မျှဝေပါ</string>
   <string name="mailbox_setup_button_scan">စာတိုက်ပုံး QR ကုဒ်ကို စကင်န်ဖတ်ပါ</string>
   <string name="permission_camera_qr_denied_body">သင်သည် ကင်မရာအသုံးပြုခွင့်ကို ငြင်းပယ်ထားသော်လည်း QR ကုဒ်ကို စကင်န်ဖတ်ရန် ကင်မရာကို အသုံးပြုရန် လိုအပ်ပါသည်။ \n\nကျေးဇူးပြု၍ ဝင်ရောက်ခွင့်ပြုရန် စဉ်းစားပါ။</string>
