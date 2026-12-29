@@ -6,9 +6,9 @@ KLIQ is an experimental Android messenger built on [Briar](https://briarproject.
 
 ## Where the code is
 
-The KLIQ app is developed on the [`kliq/final-gaps`](https://github.com/xxxxx-man99999/KLIQ/tree/kliq/final-gaps) branch. The `master` branch is still the Briar-based fork and does **not** contain the KLIQ app.
+The KLIQ app is developed on the [`kliq/cometchat-ui`](https://github.com/xxxxx-man99999/KLIQ/tree/kliq/cometchat-ui) branch. The `master` branch is still the Briar-based fork and does **not** contain the KLIQ app.
 
-The features below describe `kliq/final-gaps`.
+The features below describe `kliq/cometchat-ui`.
 
 ## Features
 
@@ -29,7 +29,7 @@ KLIQ installs alongside Briar (application ID `app.kliq.lite`) and uses its own 
 Requires Java 17 and Android SDK 37. Android 5.0 (API 21) or newer is needed to run the app.
 
 ```bash
-git clone --recursive -b kliq/final-gaps https://github.com/xxxxx-man99999/KLIQ.git
+git clone --recursive -b kliq/cometchat-ui https://github.com/xxxxx-man99999/KLIQ.git
 cd KLIQ
 ./gradlew :briar-android:assembleOfficialDebug
 ```
@@ -38,8 +38,8 @@ The APK is written to `briar-android/build/outputs/apk/official/debug/`.
 
 ## Documentation
 
-- [Protocol architecture](https://github.com/xxxxx-man99999/KLIQ/blob/kliq/final-gaps/docs/KLIQ_PROTOCOL_ARCHITECTURE.md) (design record, not an audit)
-- [Distribution record and credits](https://github.com/xxxxx-man99999/KLIQ/blob/kliq/final-gaps/docs/KLIQ_DISTRIBUTION.md)
+- [Protocol architecture](https://github.com/xxxxx-man99999/KLIQ/blob/kliq/cometchat-ui/docs/KLIQ_PROTOCOL_ARCHITECTURE.md) (design record, not an audit)
+- [Distribution record and credits](https://github.com/xxxxx-man99999/KLIQ/blob/kliq/cometchat-ui/docs/KLIQ_DISTRIBUTION.md)
 - [Earlier low-bandwidth experiment](docs/low-bandwidth-experiment/README.md)
 
 ## Testing on 2G
