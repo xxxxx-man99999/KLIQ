@@ -11,6 +11,9 @@ import org.briarproject.bramble.api.event.EventListener;
 import org.briarproject.bramble.api.lifecycle.IoExecutor;
 import org.briarproject.bramble.api.lifecycle.event.LifecycleEvent;
 import org.briarproject.bramble.api.plugin.TransportId;
+import org.briarproject.bramble.api.network.NetworkManager;
+import org.briarproject.bramble.api.network.NetworkStatus;
+import org.briarproject.bramble.api.network.AdaptiveTransfer;
 import org.briarproject.bramble.api.plugin.event.TransportInactiveEvent;
 import org.briarproject.bramble.api.record.Record;
 import org.briarproject.bramble.api.sync.Ack;
@@ -90,6 +93,7 @@ class DuplexOutgoingSession implements SyncSession, EventListener {
 	private final Executor dbExecutor;
 	private final EventBus eventBus;
 	private final Clock clock;
+	private final NetworkManager networkManager;
 	private final ContactId contactId;
 	private final TransportId transportId;
 	private final long maxLatency, maxIdleTime;
@@ -113,10 +117,26 @@ class DuplexOutgoingSession implements SyncSession, EventListener {
 			TransportId transportId, long maxLatency, int maxIdleTime,
 			StreamWriter streamWriter, SyncRecordWriter recordWriter,
 			@Nullable Priority priority) {
+		this(db, dbExecutor, eventBus, clock, contactId, transportId,
+				maxLatency, maxIdleTime, streamWriter, recordWriter, priority,
+				new NetworkManager() {
+					@Override
+					public NetworkStatus getNetworkStatus() {
+						return new NetworkStatus(true, false, false);
+					}
+				});
+	}
+
+	DuplexOutgoingSession(DatabaseComponent db, Executor dbExecutor,
+			EventBus eventBus, Clock clock, ContactId contactId,
+			TransportId transportId, long maxLatency, int maxIdleTime,
+			StreamWriter streamWriter, SyncRecordWriter recordWriter,
+			@Nullable Priority priority, NetworkManager networkManager) {
 		this.db = db;
 		this.dbExecutor = dbExecutor;
 		this.eventBus = eventBus;
 		this.clock = clock;
+		this.networkManager = networkManager;
 		this.contactId = contactId;
 		this.transportId = transportId;
 		this.maxLatency = maxLatency;
@@ -200,6 +220,13 @@ class DuplexOutgoingSession implements SyncSession, EventListener {
 	private void generateAck() {
 		if (generateAckQueued.compareAndSet(false, true))
 			dbExecutor.execute(new GenerateAck());
+	}
+
+	private int getAdaptiveBatchCapacity() {
+		NetworkStatus status = networkManager.getNetworkStatus();
+		int oneMessage = RECORD_HEADER_BYTES + MAX_MESSAGE_LENGTH;
+		return AdaptiveTransfer.syncBatchCapacity(status, oneMessage,
+				BATCH_CAPACITY);
 	}
 
 	private void generateBatch() {
@@ -319,7 +346,7 @@ class DuplexOutgoingSession implements SyncSession, EventListener {
 						db.transactionWithNullableResult(false, txn -> {
 							Collection<Message> batch =
 									db.generateRequestedBatch(txn, contactId,
-											BATCH_CAPACITY, maxLatency);
+											getAdaptiveBatchCapacity(), maxLatency);
 							setNextSendTime(db.getNextSendTime(txn, contactId,
 									maxLatency));
 							return batch;

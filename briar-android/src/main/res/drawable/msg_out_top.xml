@@ -5,7 +5,7 @@
 	<corners
 		android:bottomLeftRadius="0dp"
 		android:bottomRightRadius="0dp"
-		android:topLeftRadius="@dimen/message_bubble_radius_top_outer"
+		android:topLeftRadius="20dp"
 		android:topRightRadius="@dimen/message_bubble_radius_top_inner"/>
 	<padding
 		android:bottom="@dimen/message_bubble_padding_top"
