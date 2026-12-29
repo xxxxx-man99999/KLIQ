@@ -62,8 +62,8 @@ jobs:
           set -euo pipefail
           SDKMANAGER="$(cat "$RUNNER_TEMP/kliq-sdkmanager-path")"
           yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null || true
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --install "platform-tools" "platforms;android-37" "build-tools;37.0.0"
-          test -d "$ANDROID_HOME/platforms/android-37"
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --install "platform-tools" "platforms;android-37.0" "build-tools;37.0.0"
+          test -d "$ANDROID_HOME/platforms/android-37.0"
           test -d "$ANDROID_HOME/build-tools/37.0.0"
 
       # Optional Play upload signing. Configure all four repository secrets:
