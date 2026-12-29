@@ -25,6 +25,7 @@ import org.briarproject.bramble.api.keyagreement.PayloadParser;
 import org.briarproject.bramble.api.lifecycle.IoExecutor;
 import org.briarproject.bramble.api.lifecycle.LifecycleManager;
 import org.briarproject.bramble.api.plugin.PluginManager;
+import org.briarproject.bramble.api.properties.TransportPropertyManager;
 import org.briarproject.bramble.api.settings.SettingsManager;
 import org.briarproject.bramble.api.system.AndroidExecutor;
 import org.briarproject.bramble.api.system.Clock;
@@ -135,6 +136,8 @@ public interface AndroidComponent
 	AuthorManager authorManager();
 
 	PluginManager pluginManager();
+
+	TransportPropertyManager transportPropertyManager();
 
 	EventBus eventBus();
 
