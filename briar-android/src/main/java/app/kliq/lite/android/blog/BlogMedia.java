@@ -129,6 +129,24 @@ final class BlogMedia {
 		}
 	}
 
+	static boolean isBigVideo(Context ctx, Uri uri) {
+		if (!"video/mp4".equals(ctx.getContentResolver().getType(uri)))
+			return false;
+		try (InputStream in = ctx.getContentResolver().openInputStream(uri)) {
+			if (in == null) return false;
+			byte[] buf = new byte[8192];
+			long total = 0;
+			int n;
+			while ((n = in.read(buf)) > 0) {
+				total += n;
+				if (total > LIMIT) return true;
+			}
+			return false;
+		} catch (IOException e) {
+			return false;
+		}
+	}
+
 	static final int CLIP_SECONDS = 30;
 
 	// MP3 frames are self-contained, so copying them yields a playable clip
@@ -198,14 +216,30 @@ final class BlogMedia {
 		}
 	}
 
+	private interface Source {
+		void set(MediaPlayer player) throws IOException;
+	}
+
 	static void play(Context ctx, byte[] data) {
+		play(ctx, player -> {
+			try (RandomAccessFile file = videoFile(ctx, data)) {
+				player.setDataSource(file.getFD(), 0, data.length);
+			}
+		});
+	}
+
+	static void playFile(Context ctx, File file) {
+		play(ctx, player -> player.setDataSource(file.getPath()));
+	}
+
+	private static void play(Context ctx, Source source) {
 		SurfaceView surface = new SurfaceView(ctx);
 		surface.setSecure(true);
 		AlertDialog dialog = new AlertDialog.Builder(ctx).setView(surface).create();
 		dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
 		MediaPlayer player = new MediaPlayer();
-		try (RandomAccessFile file = videoFile(ctx, data)) {
-			player.setDataSource(file.getFD(), 0, data.length);
+		try {
+			source.set(player);
 		} catch (IOException | RuntimeException e) {
 			player.release();
 			Toast.makeText(ctx, R.string.blog_unavailable, Toast.LENGTH_SHORT).show();

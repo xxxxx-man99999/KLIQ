@@ -122,7 +122,14 @@ class BlogPostViewHolder extends RecyclerView.ViewHolder {
 		}
 
 		// post text
-		Spanned postText = getSpanned(item.getText());
+		String html = item.getText();
+		app.kliq.lite.android.fast.VideoShare.Ref video =
+				app.kliq.lite.android.fast.VideoShare.parse(html);
+		if (video != null) {
+			html = video.caption;
+			bindBigVideo(video);
+		}
+		Spanned postText = getSpanned(html);
 		if (fullText) {
 			text.setText(postText);
 			text.setTextIsSelectable(true);
@@ -222,6 +229,32 @@ class BlogPostViewHolder extends RecyclerView.ViewHolder {
 						.skipMemoryCache(true).into(image);
 			}
 		}));
+	}
+
+	private void bindBigVideo(app.kliq.lite.android.fast.VideoShare.Ref ref) {
+		int token = binding;
+		String label = ctx.getString(R.string.big_video_play,
+				android.text.format.Formatter.formatFileSize(ctx, ref.size));
+		play.setText(label);
+		play.setEnabled(true);
+		play.setVisibility(VISIBLE);
+		play.setOnClickListener(v -> {
+			play.setEnabled(false);
+			play.setText(R.string.big_video_loading);
+			android.content.Context appCtx = ctx.getApplicationContext();
+			new Thread(() -> {
+				java.io.File file =
+						app.kliq.lite.android.fast.VideoShare.get(appCtx, ref);
+				play.post(() -> {
+					if (binding != token || !play.isAttachedToWindow()) return;
+					play.setText(label);
+					play.setEnabled(true);
+					if (file != null) BlogMedia.playFile(ctx, file);
+					else Toast.makeText(ctx, R.string.big_video_failed,
+							Toast.LENGTH_LONG).show();
+				});
+			}).start();
+		});
 	}
 
 	private void onBindComment(BlogCommentItem item, boolean authorClickable) {

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="big_video_info">الفيديو أكبر من أن يوضع داخل المنشور. من فعّل الوضع السريع معك يشاهده وأنت متصل، ويُحمّل داخل التطبيق. الباقون يرون المنشور فقط.</string>
+	<string name="big_video_play">▶ تشغيل الفيديو (%1$s)</string>
+	<string name="big_video_loading">جارٍ التحميل…</string>
+	<string name="big_video_failed">تعذر تحميل الفيديو. يجب تفعيل الوضع السريع عند الطرفين وأن يكون الناشر متصلاً.</string>
+</resources>

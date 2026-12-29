@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="big_video_info">This video is too big to put inside the post. Contacts who have fast mode on with you can watch it while you are online. It downloads inside the app. Others only see the post.</string>
+	<string name="big_video_play">▶ Play video (%1$s)</string>
+	<string name="big_video_loading">Downloading…</string>
+	<string name="big_video_failed">Could not load the video. Fast mode must be on for both of you and the author must be online.</string>
+</resources>

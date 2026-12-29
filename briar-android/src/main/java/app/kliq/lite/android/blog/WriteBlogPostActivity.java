@@ -82,6 +82,14 @@ public class WriteBlogPostActivity extends BriarActivity
 	private View controls;
 	private BlogMedia media;
 	private int audioStart = -1;
+	// Set when the video is sent over iroh instead of inside the post
+	@Nullable
+	private android.util.Pair<String, Long> bigVideo;
+	@Nullable
+	private Uri bigUri;
+	@Inject
+	volatile org.briarproject.bramble.api.properties.TransportPropertyManager
+			transportPropertyManager;
 	private final ActivityResultLauncher<String[]> picker =
 			registerForActivityResult(new OpenDocument(), this::select);
 	private TextInputView input;
@@ -125,7 +133,7 @@ public class WriteBlogPostActivity extends BriarActivity
 		preview = findViewById(R.id.mediaPreview);
 		pick = findViewById(R.id.blogPick);
 		pick.setOnClickListener(v -> {
-			if (media != null) showSelection(null);
+			if (media != null || bigVideo != null) showSelection(null);
 			else picker.launch(new String[]{"image/*", "video/mp4", "audio/mpeg"});
 		});
 		if (state != null) {
@@ -137,6 +145,7 @@ public class WriteBlogPostActivity extends BriarActivity
 	@Override
 	protected void onSaveInstanceState(Bundle state) {
 		super.onSaveInstanceState(state);
+		if (bigUri != null) state.putParcelable("mediaUri", bigUri);
 		if (media != null) {
 			state.putParcelable("mediaUri", media.uri);
 			state.putInt("audioStart", audioStart);
@@ -155,17 +164,12 @@ public class WriteBlogPostActivity extends BriarActivity
 		input.setReady(false);
 		io.execute(() -> {
 			try {
-				BlogMedia selected = start < 0 ? BlogMedia.read(this, uri)
-						: BlogMedia.readAudio(this, uri, start);
-				if (selected.video && selected.data.length > 1024 * 1024 &&
-						app.kliq.lite.android.util.DataSaver.isEnabled(this)) {
-					runOnUiThreadUnlessDestroyed(() -> {
-						showSelection(null);
-						Toast.makeText(this, R.string.data_saver_too_big,
-								Toast.LENGTH_LONG).show();
-					});
+				if (start < 0 && BlogMedia.isBigVideo(this, uri)) {
+					selectBigVideo(uri);
 					return;
 				}
+				BlogMedia selected = start < 0 ? BlogMedia.read(this, uri)
+						: BlogMedia.readAudio(this, uri, start);
 				runOnUiThreadUnlessDestroyed(() -> {
 					showSelection(selected);
 					if (selected.video) new androidx.appcompat.app.AlertDialog.Builder(this)
@@ -178,6 +182,31 @@ public class WriteBlogPostActivity extends BriarActivity
 					Toast.makeText(this, R.string.blog_invalid, Toast.LENGTH_LONG).show();
 				});
 			}
+		});
+	}
+
+	private void selectBigVideo(Uri uri) throws IOException {
+		boolean saver =
+				app.kliq.lite.android.util.DataSaver.isEnabled(this);
+		if (saver || !app.kliq.lite.android.util.FastMode.isSupported()) {
+			runOnUiThreadUnlessDestroyed(() -> {
+				showSelection(null);
+				Toast.makeText(this, saver ? R.string.data_saver_too_big
+						: R.string.blog_invalid, Toast.LENGTH_LONG).show();
+			});
+			return;
+		}
+		android.util.Pair<String, Long> added =
+				app.kliq.lite.android.fast.VideoShare.add(this, uri);
+		runOnUiThreadUnlessDestroyed(() -> {
+			showSelection(null);
+			bigVideo = added;
+			bigUri = uri;
+			pick.setText(R.string.blog_remove);
+			new androidx.appcompat.app.AlertDialog.Builder(this)
+					.setMessage(getString(R.string.big_video_info) + "\n\n"
+							+ getString(R.string.blog_metadata))
+					.setPositiveButton(android.R.string.ok, null).show();
 		});
 	}
 
@@ -203,6 +232,8 @@ public class WriteBlogPostActivity extends BriarActivity
 	private void showSelection(@Nullable BlogMedia selected) {
 		if (selected == null) audioStart = -1;
 		media = selected;
+		bigVideo = null;
+		bigUri = null;
 		preview.setVisibility(media == null ? GONE : VISIBLE);
 		preview.setMinimumHeight(96);
 		preview.setMinimumWidth(96);
@@ -274,9 +305,21 @@ public class WriteBlogPostActivity extends BriarActivity
 			long timestamp = System.currentTimeMillis();
 			try {
 				LocalAuthor author = identityManager.getLocalAuthor();
+				String body = text;
+				android.util.Pair<String, Long> big = bigVideo;
+				if (big != null) {
+					String node = transportPropertyManager.getLocalProperties(
+							app.kliq.lite.android.fast.IrohConstants.ID)
+							.get(app.kliq.lite.android.fast.IrohConstants
+									.PROP_NODE_ID);
+					if (node == null) throw new FormatException();
+					body += "<p>" + app.kliq.lite.android.fast.VideoShare.token(
+							node.toLowerCase(java.util.Locale.ROOT),
+							big.first, big.second) + "</p>";
+				}
 				if (attachment == null) {
 					BlogPost p = blogPostFactory.createBlogPost(groupId,
-							timestamp, null, author, text);
+							timestamp, null, author, body);
 					blogManager.addLocalPost(p);
 				} else {
 					blogManager.addLocalMediaPost(groupId, timestamp, author,
