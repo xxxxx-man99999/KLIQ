@@ -10,4 +10,11 @@ Safety contact: **[ADD EMAIL BEFORE PUBLISHING]**
 
 ## What we do
 
-Reports are reviewed by the developer. When we become aware of CSAM we report it to the relevant authorities, including NCMEC or the national authority, as required by law. Because KLIQ is peer to peer and encrypted, we cannot access or delete content on users' devices. Users can block offenders.
+The developer reviews the reports sent to the safety contact. KLIQ has no central server, admin account or message logs: the developer has no access to users' chats, and cannot verify identities, delete content or suspend accounts. Users can block offenders.
+
+When a report concerns child sexual abuse or exploitation, the developer passes the information received to the relevant authority, as required by law:
+
+- Egypt: Child Helpline 16000 (National Council for Childhood and Motherhood), the Ministry of Interior cybercrime department or the Public Prosecution
+- Elsewhere: NCMEC CyberTipline (https://report.cybertip.org) or the national authority
+
+Do not attach images or videos of child abuse to a report. Describe what happened instead.
