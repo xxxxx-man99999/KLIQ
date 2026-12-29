@@ -66,48 +66,70 @@ jobs:
           test -d "$ANDROID_HOME/platforms/android-37.0"
           test -d "$ANDROID_HOME/build-tools/37.0.0"
 
-      # Optional Play upload signing. Configure all four repository secrets:
-      # KLIQ_UPLOAD_KEYSTORE_BASE64, KLIQ_UPLOAD_STORE_PASSWORD,
-      # KLIQ_UPLOAD_KEY_ALIAS, KLIQ_UPLOAD_KEY_PASSWORD.
-      - name: Prepare Google Play upload key
+      # Reuse the existing, previously verified KLIQ upload-key secrets.
+      # Never fall back to an unsigned bundle: this workflow must produce a
+      # Play-uploadable AAB or fail before building.
+      - name: Restore and validate Google Play upload key
         id: signing
         shell: bash
         env:
-          KEYSTORE_B64: ${{ secrets.KLIQ_UPLOAD_KEYSTORE_BASE64 }}
-          STORE_PASSWORD: ${{ secrets.KLIQ_UPLOAD_STORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KLIQ_UPLOAD_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KLIQ_UPLOAD_KEY_PASSWORD }}
+          KEYSTORE_B64: ${{ secrets.KLIQ_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.KLIQ_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KLIQ_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KLIQ_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          if [ -n "$KEYSTORE_B64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
-            KEYSTORE_PATH="$RUNNER_TEMP/kliq-upload.jks"
-            printf '%s' "$KEYSTORE_B64" | base64 --decode > "$KEYSTORE_PATH"
-            chmod 600 "$KEYSTORE_PATH"
-            keytool -list -keystore "$KEYSTORE_PATH" -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::Upload signing secrets are incomplete or absent; the AAB will be unsigned and is NOT Play-uploadable."
-          fi
+          for v in KEYSTORE_B64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Missing existing KLIQ signing secret for $v"
+              exit 1
+            fi
+          done
+          KEYSTORE_PATH="$RUNNER_TEMP/kliq-upload.p12"
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$KEYSTORE_PATH"
+          chmod 600 "$KEYSTORE_PATH"
+          keytool -list -keystore "$KEYSTORE_PATH" -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          echo "KLIQ upload keystore restored and alias validated."
 
-      - name: Build KLIQ debug APK and release AAB
+      - name: Build signed KLIQ release APK, Google Play AAB and debug APK
         shell: bash
         env:
-          KLIQ_STORE_FILE: ${{ steps.signing.outputs.ready == 'true' && format('{0}/kliq-upload.jks', runner.temp) || '' }}
-          KLIQ_STORE_PASSWORD: ${{ secrets.KLIQ_UPLOAD_STORE_PASSWORD }}
-          KLIQ_KEY_ALIAS: ${{ secrets.KLIQ_UPLOAD_KEY_ALIAS }}
-          KLIQ_KEY_PASSWORD: ${{ secrets.KLIQ_UPLOAD_KEY_PASSWORD }}
+          KLIQ_STORE_FILE: ${{ runner.temp }}/kliq-upload.p12
+          KLIQ_STORE_PASSWORD: ${{ secrets.KLIQ_STORE_PASSWORD }}
+          KLIQ_KEY_ALIAS: ${{ secrets.KLIQ_KEY_ALIAS }}
+          KLIQ_KEY_PASSWORD: ${{ secrets.KLIQ_KEY_PASSWORD }}
         run: |
           set -euo pipefail
           ./gradlew --no-daemon --stacktrace --warning-mode all \
             :briar-android:assembleOfficialDebug \
+            :briar-android:assembleOfficialRelease \
             :briar-android:bundleOfficialRelease
           APK="briar-android/build/outputs/apk/official/debug/briar-android-official-debug.apk"
+          RELEASE_APK="briar-android/build/outputs/apk/official/release/briar-android-official-release.apk"
           AAB="briar-android/build/outputs/bundle/officialRelease/briar-android-official-release.aab"
           test -s "$APK"
+          test -s "$RELEASE_APK"
           test -s "$AAB"
           echo "APK=$APK" >> "$GITHUB_ENV"
+          echo "RELEASE_APK=$RELEASE_APK" >> "$GITHUB_ENV"
           echo "AAB=$AAB" >> "$GITHUB_ENV"
+
+      - name: Verify release APK and Google Play AAB signatures
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs "$RELEASE_APK"
+          jarsigner -verify -verbose -certs "$AAB" > "$RUNNER_TEMP/kliq-aab-signature.txt"
+          if ! grep -qi 'jar verified\.' "$RUNNER_TEMP/kliq-aab-signature.txt"; then
+            echo "::error::Google Play AAB is not signed or signature verification failed."
+            tail -80 "$RUNNER_TEMP/kliq-aab-signature.txt"
+            exit 1
+          fi
+          keytool -list -v -keystore "$RUNNER_TEMP/kliq-upload.p12" \
+            -storepass "$KLIQ_STORE_PASSWORD" -alias "$KLIQ_KEY_ALIAS" \
+            | grep -E 'Alias name:|SHA256:' > dist-upload-cert.txt
+          echo "Google Play AAB signature verified."
 
       - name: Run API/core tests
         if: success()
@@ -119,20 +141,21 @@ jobs:
         if: success()
         shell: bash
         env:
-          SIGNING_READY: ${{ steps.signing.outputs.ready }}
         run: |
           set -euo pipefail
           mkdir -p dist
           cp "$APK" dist/kliq-lite-debug.apk
-          if [ "$SIGNING_READY" = "true" ]; then
-            cp "$AAB" dist/kliq-google-play-release.aab
-            echo "SIGNED_AAB=true" > dist/build-status.txt
-          else
-            cp "$AAB" dist/kliq-release-unsigned.aab
-            echo "SIGNED_AAB=false; NOT READY FOR GOOGLE PLAY UPLOAD" > dist/build-status.txt
-          fi
+          cp "$RELEASE_APK" dist/kliq-lite-release.apk
+          cp "$AAB" dist/kliq-google-play-release.aab
+          cp dist-upload-cert.txt dist/upload-certificate.txt
+          echo "SIGNED_AAB=true; signature verification passed" > dist/build-status.txt
           git archive --format=zip --output=dist/kliq-source.zip HEAD
           sha256sum dist/*.apk dist/*.aab > dist/SHA256SUMS.txt
+
+      - name: Remove temporary upload key
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/kliq-upload.p12"
 
       - name: Upload KLIQ build artifacts
         if: success()
