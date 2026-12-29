@@ -1,13 +1,1 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:tools="http://schemas.android.com/tools"
-	android:layout_width="match_parent"
-	android:layout_height="0dp"
-	tools:showIn="@layout/navigation_menu">
-
-	<!--
-	This is left intentionally empty for use in screens with a small height.
-	See the other resource file with the same name for the real header layout.
-	 -->
-
-</FrameLayout>
+<?xml version="1.0" encoding="utf-8"?><FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="100dp" android:background="@drawable/kliq_brand_gradient" android:paddingStart="18dp" android:paddingEnd="18dp" tools:showIn="@layout/navigation_menu"><LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="horizontal"><ImageView android:layout_width="52dp" android:layout_height="61dp" android:contentDescription="@string/app_name" android:src="@drawable/kliq_mark"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:fontFamily="sans" android:letterSpacing="0.12" android:text="KLIQ" android:textColor="@android:color/white" android:textSize="25sp" android:textStyle="bold"/></LinearLayout></FrameLayout>
