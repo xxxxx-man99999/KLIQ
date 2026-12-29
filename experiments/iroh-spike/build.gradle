@@ -1,0 +1,20 @@
+// Standalone trial of iroh. Not part of the KLIQ app build.
+plugins {
+	id 'org.jetbrains.kotlin.jvm' version '2.2.21'
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	testImplementation 'computer.iroh:iroh:2.0.0'
+	testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0'
+	testImplementation 'org.jetbrains.kotlin:kotlin-test-junit5:2.2.21'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+	useJUnitPlatform()
+	testLogging { events 'passed', 'failed'; exceptionFormat 'full' }
+}
