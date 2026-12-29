@@ -47,26 +47,26 @@
 	<color name="briar_brand_blue">#005BCC</color>
 	<color name="briar_brand_green">#00A987</color>
 
-	<color name="briar_primary">#0759BE</color>
-	<color name="briar_primary_dark">#083976</color>
-	<color name="briar_accent">#005AC5</color>
+	<color name="briar_primary">#6852D6</color>
+	<color name="briar_primary_dark">#5542B8</color>
+	<color name="briar_accent">#6852D6</color>
 
-	<color name="window_background">#F4F7FB</color>
+	<color name="window_background">#FFFFFF</color>
 	<color name="card_background">#FFFFFF</color>
-	<color name="item_background_highlight">#DFEDFF</color>
+	<color name="item_background_highlight">#EDEAFA</color>
 	<color name="briar_warning_background">@color/briar_red_500</color>
 	<color name="action_bar_text">@android:color/white</color>
 	<color name="private_message_date_inverse">#F1F7FF</color>
 	<color name="forum_avatar_shadow">#99000000</color>
 
-	<color name="color_primary">#111827</color>
+	<color name="color_primary">#141414</color>
 
-	<color name="msg_in">@android:color/white</color>
-	<color name="msg_out">#0961CE</color>
-	<color name="notice_in">#E8EFF9</color>
-	<color name="notice_out">#124D9D</color>
-	<color name="msg_stroke_light">#DFE6F0</color>
-	<color name="msg_stroke_dark">@color/briar_gray_900</color>
+	<color name="msg_in">#E8E8E8</color>
+	<color name="msg_out">#6852D6</color>
+	<color name="notice_in">#F5F5F5</color>
+	<color name="notice_out">#5542B8</color>
+	<color name="msg_stroke_light">#E8E8E8</color>
+	<color name="msg_stroke_dark">#6852D6</color>
 	<color name="msg_stroke">@color/msg_stroke_light</color>
 	<color name="msg_status_bubble_background">#66000000</color>
 	<color name="msg_status_bubble_foreground">@android:color/white</color>
@@ -79,14 +79,14 @@
 	<color name="il_red">@color/briar_red_600</color>
 
 	<!-- text colors -->
-	<color name="briar_text_link">#0057BF</color>
+	<color name="briar_text_link">#5542B8</color>
 	<color name="briar_text_link_inverse">@android:color/white</color>
-	<color name="briar_text_primary">#142137</color>
+	<color name="briar_text_primary">#141414</color>
 	<color name="briar_text_primary_inverse">@android:color/white</color>
 	<color name="briar_text_secondary_inverse">#F1F7FF</color>
 	<color name="briar_text_tertiary_inverse">#80ffffff</color>
 
-	<color name="preference_category_background">#EAF2FD</color>
+	<color name="preference_category_background">#F5F5F5</color>
 
 	<color name="briar_button_text_positive">#005AC5</color>
 	<color name="briar_button_text_neutral">@color/briar_night_500</color>
@@ -101,24 +101,24 @@
 
 
 
-	<color name="md_theme_primary">#005AC5</color>
+	<color name="md_theme_primary">#6852D6</color>
 	<color name="md_theme_onPrimary">#FFFFFF</color>
-	<color name="md_theme_primaryContainer">#DCEBFF</color>
-	<color name="md_theme_onPrimaryContainer">#073975</color>
-	<color name="md_theme_inversePrimary">#A4CAFF</color>
-	<color name="md_theme_secondary">#1553A1</color>
+	<color name="md_theme_primaryContainer">#EDEAFA</color>
+	<color name="md_theme_onPrimaryContainer">#342A6B</color>
+	<color name="md_theme_inversePrimary">#B9ADF0</color>
+	<color name="md_theme_secondary">#5542B8</color>
 	<color name="md_theme_onSecondary">@android:color/white</color>
 	<color name="md_theme_tertiaryContainer">#C7F7F0</color>
 	<color name="md_theme_onTertiaryContainer">#004C42</color>
 	<color name="md_theme_tertiary">#006D62</color>
 	<color name="md_theme_onTertiary">#FFFFFF</color>
-	<color name="md_theme_onBackground">#142137</color>
-	<color name="md_theme_onSurface">#142137</color>
+	<color name="md_theme_onBackground">#141414</color>
+	<color name="md_theme_onSurface">#141414</color>
 	<color name="md_theme_surfaceDim">#E5E7EB</color>
 	<color name="md_theme_error">@color/briar_red_600</color>
 	<color name="chat_doodle">#E8EEF6</color>
-	<color name="composer_fill">#F0F4F9</color>
-	<color name="nav_muted">#52627A</color>
-	<color name="hero_end">#006795</color>
-	<color name="send_fill">#005AC5</color>
+	<color name="composer_fill">#F5F5F5</color>
+	<color name="nav_muted">#727272</color>
+	<color name="hero_end">#6852D6</color>
+	<color name="send_fill">#6852D6</color>
 </resources>
