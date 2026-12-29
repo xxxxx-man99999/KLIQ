@@ -11,6 +11,8 @@ import org.briarproject.bramble.api.system.AndroidExecutor;
 import app.kliq.lite.R;
 import app.kliq.lite.android.activity.ActivityComponent;
 import app.kliq.lite.android.activity.BaseActivity;
+import app.kliq.lite.android.safety.Safety;
+import app.kliq.lite.android.safety.TermsActivity;
 import org.briarproject.nullsafety.MethodsNotNullByDefault;
 import org.briarproject.nullsafety.ParametersNotNullByDefault;
 
@@ -53,7 +55,10 @@ public class SplashScreenActivity extends BaseActivity {
 		setPreferencesDefaults();
 		setContentView(R.layout.splash);
 
-		if (accountManager.hasDatabaseKey()) {
+		if (!Safety.hasAcceptedTerms(this)) {
+			startNextActivity(TermsActivity.class);
+			finish();
+		} else if (accountManager.hasDatabaseKey()) {
 			startNextActivity(ENTRY_ACTIVITY);
 			finish();
 		} else {

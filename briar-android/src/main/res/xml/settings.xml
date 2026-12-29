@@ -33,6 +33,10 @@
 		android:key="pref_key_blocked"
 		android:title="@string/blocked_users" />
 
+	<Preference
+		android:key="pref_key_report"
+		android:title="@string/report" />
+
 	<PreferenceCategory
 		android:key="pref_key_actions"
 		android:layout="@layout/preferences_category"

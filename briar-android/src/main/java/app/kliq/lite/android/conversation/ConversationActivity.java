@@ -1,6 +1,7 @@
 package app.kliq.lite.android.conversation;
 
 import app.kliq.lite.android.contact.BlockList;
+import app.kliq.lite.android.safety.Safety;
 import android.annotation.SuppressLint;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -429,6 +430,9 @@ public class ConversationActivity extends BriarActivity
 			return true;
 		} else if (itemId == R.id.action_delete_all_messages) {
 			askToDeleteAllMessages();
+			return true;
+		} else if (itemId == R.id.action_report_person) {
+			Safety.report(this, viewModel.getContactDisplayName().getValue());
 			return true;
 		} else if (itemId == R.id.action_block_person) {
 			askToBlockContact();

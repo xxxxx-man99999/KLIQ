@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<!-- Set this to the address that receives reports -->
+	<string name="kliq_safety_email" translatable="false"></string>
+	<string name="terms_title">Terms of use</string>
+	<string name="terms_text">By using KLIQ you agree not to send or publish:\n\n• Any content that sexually exploits or endangers children\n• Threats, harassment, bullying or hate speech\n• Violent extremist or illegal content\n• Spam, scams or impersonation\n\nKLIQ has no central server, so it cannot read or remove your messages. You can block any user, which hides their content on your device, and report them to us by email.</string>
+	<string name="terms_accept">I agree</string>
+	<string name="terms_decline">Exit</string>
+	<string name="report">Report</string>
+	<string-array name="report_reasons">
+		<item>Child safety</item>
+		<item>Harassment or threats</item>
+		<item>Hate or violence</item>
+		<item>Sexual content</item>
+		<item>Spam or scam</item>
+		<item>Other</item>
+	</string-array>
+	<string name="report_subject">KLIQ safety report</string>
+	<string name="report_body">Reason: %1$s\nReported user or content: %2$s\n\nWhat happened:\n</string>
+	<string name="report_no_email">No email app found</string>
+</resources>

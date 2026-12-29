@@ -18,6 +18,7 @@ import android.view.View;
 
 import app.kliq.lite.R;
 import app.kliq.lite.android.mailbox.MailboxActivity;
+import app.kliq.lite.android.safety.Safety;
 import app.kliq.lite.android.util.ActivityLaunchers.GetImageAdvanced;
 import app.kliq.lite.android.util.ActivityLaunchers.OpenImageDocumentAdvanced;
 import org.briarproject.nullsafety.MethodsNotNullByDefault;
@@ -134,6 +135,12 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 			showBlockedUsers();
 			return true;
 		});
+
+		requireNonNull(findPreference("pref_key_report"))
+				.setOnPreferenceClickListener(preference -> {
+					Safety.report(requireContext(), null);
+					return true;
+				});
 
 		Preference prefMailbox =
 				requireNonNull(findPreference(PREF_KEY_MAILBOX));

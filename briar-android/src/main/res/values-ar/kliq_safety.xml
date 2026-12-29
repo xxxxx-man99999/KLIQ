@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="terms_title">شروط الاستخدام</string>
+	<string name="terms_text">باستخدامك KLIQ فأنت توافق على ألا ترسل أو تنشر:\n\n• أي محتوى يستغل الأطفال جنسيًا أو يعرضهم للخطر\n• التهديد أو التحرش أو التنمر أو خطاب الكراهية\n• المحتوى المتطرف العنيف أو غير القانوني\n• الرسائل المزعجة أو الاحتيال أو انتحال الشخصية\n\nKLIQ بلا سيرفر مركزي، لذلك لا يمكنه قراءة رسائلك أو حذفها. يمكنك حظر أي مستخدم لإخفاء محتواه على جهازك، وإبلاغنا عنه بالبريد.</string>
+	<string name="terms_accept">أوافق</string>
+	<string name="terms_decline">خروج</string>
+	<string name="report">إبلاغ</string>
+	<string-array name="report_reasons">
+		<item>سلامة الأطفال</item>
+		<item>تحرش أو تهديد</item>
+		<item>كراهية أو عنف</item>
+		<item>محتوى جنسي</item>
+		<item>رسائل مزعجة أو احتيال</item>
+		<item>سبب آخر</item>
+	</string-array>
+	<string name="report_subject">بلاغ سلامة KLIQ</string>
+	<string name="report_body">السبب: %1$s\nالمستخدم أو المحتوى: %2$s\n\nما الذي حدث:\n</string>
+	<string name="report_no_email">لا يوجد تطبيق بريد</string>
+</resources>

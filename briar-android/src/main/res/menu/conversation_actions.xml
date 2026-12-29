@@ -57,6 +57,10 @@
 				android:id="@+id/action_block_person"
 				android:title="@string/block_contact"
 				app:showAsAction="never" />
+			<item
+				android:id="@+id/action_report_person"
+				android:title="@string/report"
+				app:showAsAction="never" />
 		</menu>
 	</item>
 

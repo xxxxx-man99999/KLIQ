@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:fitsSystemWindows="true"
+	android:orientation="vertical"
+	android:padding="16dp">
+
+	<ScrollView
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:layout_weight="1">
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:text="@string/terms_text"
+			android:textSize="16sp" />
+	</ScrollView>
+
+	<Button
+		android:id="@+id/acceptTerms"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:text="@string/terms_accept" />
+
+	<Button
+		android:id="@+id/declineTerms"
+		style="@style/Widget.AppCompat.Button.Borderless"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:text="@string/terms_decline" />
+</LinearLayout>
