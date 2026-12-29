@@ -136,8 +136,9 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 			return true;
 		});
 
-		requireNonNull(findPreference("pref_key_report"))
-				.setOnPreferenceClickListener(preference -> {
+		Preference prefReport =
+				requireNonNull(findPreference("pref_key_report"));
+		prefReport.setOnPreferenceClickListener(preference -> {
 					Safety.report(requireContext(), null);
 					return true;
 				});
