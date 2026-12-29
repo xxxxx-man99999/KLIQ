@@ -93,7 +93,7 @@ jobs:
       - name: Build KLIQ debug APK and release AAB
         shell: bash
         env:
-          KLIQ_STORE_FILE: ${{ runner.temp }}/kliq-upload.jks
+          KLIQ_STORE_FILE: ${{ steps.signing.outputs.ready == 'true' && format('{0}/kliq-upload.jks', runner.temp) || '' }}
           KLIQ_STORE_PASSWORD: ${{ secrets.KLIQ_UPLOAD_STORE_PASSWORD }}
           KLIQ_KEY_ALIAS: ${{ secrets.KLIQ_UPLOAD_KEY_ALIAS }}
           KLIQ_KEY_PASSWORD: ${{ secrets.KLIQ_UPLOAD_KEY_PASSWORD }}
