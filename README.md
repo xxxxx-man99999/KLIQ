@@ -21,7 +21,7 @@ KLIQ installs alongside Briar (application ID `app.kliq.lite`) and uses its own 
 
 ## Build
 
-Requires Java 17 and Android SDK 37. Android 5.0 (API 21) or newer is needed to run the app.
+Requires Java 21 and Android SDK 37. Android 5.0 (API 21) or newer is needed to run the app.
 
 ```bash
 git clone --recursive https://github.com/xxxxx-man99999/KLIQ.git
