@@ -12,6 +12,19 @@ public final class AdaptiveTransfer {
 		return LowBandwidthPolicy.getChunkSize(status);
 	}
 
+/**
+	 * Selects a conservative database batch budget for the current network.
+	 * One maximum-sized message always fits; slower links reduce buffering.
+	 */
+	public static int syncBatchCapacity(NetworkStatus status,
+			int singleMessageCapacity, int normalCapacity) {
+		if (status.getCellularNetworkType() == CellularNetworkType.G2)
+			return singleMessageCapacity;
+		if (status.getCellularNetworkType() == CellularNetworkType.G3)
+			return Math.max(singleMessageCapacity, normalCapacity / 2);
+		return normalCapacity;
+	}
+
 	public static int maxRetries(NetworkStatus status) {
 		if (status.getCellularNetworkType() == CellularNetworkType.G2) return 8;
 		if (status.getCellularNetworkType() == CellularNetworkType.G3) return 5;

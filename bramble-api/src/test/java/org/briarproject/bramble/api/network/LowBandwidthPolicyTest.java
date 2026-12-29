@@ -25,6 +25,23 @@ public class LowBandwidthPolicyTest {
 	}
 
 	@Test
+	public void testAdaptiveSyncBatchCapacity() {
+		int oneMessage = 33 * 1024;
+		int normal = oneMessage * 2;
+		NetworkStatus twoG = new NetworkStatus(true, false, false,
+				CellularNetworkType.G2);
+		NetworkStatus threeG = new NetworkStatus(true, false, false,
+				CellularNetworkType.G3);
+		NetworkStatus wifi = new NetworkStatus(true, true, false);
+		assertEquals(oneMessage, AdaptiveTransfer.syncBatchCapacity(
+				twoG, oneMessage, normal));
+		assertEquals(oneMessage, AdaptiveTransfer.syncBatchCapacity(
+				threeG, oneMessage, normal));
+		assertEquals(normal, AdaptiveTransfer.syncBatchCapacity(
+				wifi, oneMessage, normal));
+	}
+
+	@Test
 	public void testWifiPolicy() {
 		NetworkStatus status = new NetworkStatus(true, true, false);
 		assertEquals(LowBandwidthPolicy.NORMAL_CHUNK_BYTES,

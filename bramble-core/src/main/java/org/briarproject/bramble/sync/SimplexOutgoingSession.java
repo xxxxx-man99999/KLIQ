@@ -10,6 +10,9 @@ import org.briarproject.bramble.api.event.EventListener;
 import org.briarproject.bramble.api.lifecycle.IoExecutor;
 import org.briarproject.bramble.api.lifecycle.event.LifecycleEvent;
 import org.briarproject.bramble.api.plugin.TransportId;
+import org.briarproject.bramble.api.network.NetworkManager;
+import org.briarproject.bramble.api.network.NetworkStatus;
+import org.briarproject.bramble.api.network.AdaptiveTransfer;
 import org.briarproject.bramble.api.plugin.event.TransportInactiveEvent;
 import org.briarproject.bramble.api.record.Record;
 import org.briarproject.bramble.api.sync.Ack;
@@ -26,6 +29,7 @@ import java.io.IOException;
 import java.util.Collection;
 import java.util.logging.Logger;
 
+import javax.annotation.Nullable;
 import javax.annotation.concurrent.ThreadSafe;
 
 import static java.util.logging.Level.INFO;
@@ -67,16 +71,23 @@ class SimplexOutgoingSession implements SyncSession, EventListener {
 	protected final long maxLatency;
 	protected final StreamWriter streamWriter;
 	protected final SyncRecordWriter recordWriter;
+	@Nullable
+	private final NetworkManager networkManager;
 
 	private volatile boolean interrupted = false;
 
 	SimplexOutgoingSession(DatabaseComponent db,
-			EventBus eventBus,
-			ContactId contactId,
-			TransportId transportId,
-			long maxLatency,
-			StreamWriter streamWriter,
+			EventBus eventBus, ContactId contactId, TransportId transportId,
+			long maxLatency, StreamWriter streamWriter,
 			SyncRecordWriter recordWriter) {
+		this(db, eventBus, contactId, transportId, maxLatency, streamWriter,
+				recordWriter, null);
+	}
+
+	SimplexOutgoingSession(DatabaseComponent db,
+			EventBus eventBus, ContactId contactId, TransportId transportId,
+			long maxLatency, StreamWriter streamWriter,
+			SyncRecordWriter recordWriter, @Nullable NetworkManager networkManager) {
 		this.db = db;
 		this.eventBus = eventBus;
 		this.contactId = contactId;
@@ -84,6 +95,16 @@ class SimplexOutgoingSession implements SyncSession, EventListener {
 		this.maxLatency = maxLatency;
 		this.streamWriter = streamWriter;
 		this.recordWriter = recordWriter;
+		this.networkManager = networkManager;
+	}
+
+	private int getAdaptiveBatchCapacity() {
+		NetworkStatus status = networkManager == null
+				? new NetworkStatus(true, false, false)
+				: networkManager.getNetworkStatus();
+		int oneMessage = RECORD_HEADER_BYTES + MAX_MESSAGE_LENGTH;
+		return AdaptiveTransfer.syncBatchCapacity(status, oneMessage,
+				BATCH_CAPACITY);
 	}
 
 	@IoExecutor
@@ -152,7 +173,7 @@ class SimplexOutgoingSession implements SyncSession, EventListener {
 
 	private boolean generateAndSendBatch() throws DbException, IOException {
 		Collection<Message> b = db.transactionWithNullableResult(false, txn ->
-				db.generateBatch(txn, contactId, BATCH_CAPACITY, maxLatency));
+				db.generateBatch(txn, contactId, getAdaptiveBatchCapacity(), maxLatency));
 		if (LOG.isLoggable(INFO))
 			LOG.info("Generated batch: " + (b != null));
 		if (b == null) return false; // No more messages to send

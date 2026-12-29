@@ -5,6 +5,7 @@ import org.briarproject.bramble.api.db.DatabaseComponent;
 import org.briarproject.bramble.api.db.DbException;
 import org.briarproject.bramble.api.event.EventBus;
 import org.briarproject.bramble.api.plugin.TransportId;
+import org.briarproject.bramble.api.network.NetworkManager;
 import org.briarproject.bramble.api.sync.Message;
 import org.briarproject.bramble.api.sync.MessageId;
 import org.briarproject.bramble.api.sync.SyncRecordWriter;
@@ -32,14 +33,19 @@ class EagerSimplexOutgoingSession extends SimplexOutgoingSession {
 			getLogger(EagerSimplexOutgoingSession.class.getName());
 
 	EagerSimplexOutgoingSession(DatabaseComponent db,
-			EventBus eventBus,
-			ContactId contactId,
-			TransportId transportId,
-			long maxLatency,
-			StreamWriter streamWriter,
+			EventBus eventBus, ContactId contactId, TransportId transportId,
+			long maxLatency, StreamWriter streamWriter,
 			SyncRecordWriter recordWriter) {
+		this(db, eventBus, contactId, transportId, maxLatency, streamWriter,
+				recordWriter, null);
+	}
+
+	EagerSimplexOutgoingSession(DatabaseComponent db,
+			EventBus eventBus, ContactId contactId, TransportId transportId,
+			long maxLatency, StreamWriter streamWriter,
+			SyncRecordWriter recordWriter, NetworkManager networkManager) {
 		super(db, eventBus, contactId, transportId, maxLatency, streamWriter,
-				recordWriter);
+				recordWriter, networkManager);
 	}
 
 	@Override
