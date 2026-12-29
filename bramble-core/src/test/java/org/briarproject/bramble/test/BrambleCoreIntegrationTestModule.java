@@ -15,6 +15,7 @@ import dagger.Module;
 		TestDatabaseConfigModule.class,
 		TestFeatureFlagModule.class,
 		TestMailboxDirectoryModule.class,
+		TestNetworkModule.class,
 		TestSecureRandomModule.class,
 		TimeTravelModule.class
 })
