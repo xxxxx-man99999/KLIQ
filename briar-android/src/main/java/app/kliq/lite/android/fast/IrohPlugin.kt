@@ -262,7 +262,10 @@ internal class IrohPlugin(
             val offset = java.nio.ByteBuffer.wrap(request, 32, 8).long
             val file = VideoShare.file(app, hash)
             val send = stream.send()
-            if (file.isFile && offset >= 0 && offset < file.length()) {
+            // Never serve a stale or corrupted cache entry. The hash is the
+            // content address advertised in the video reference.
+            if (offset >= 0 && file.isFile && offset <= file.length() &&
+                VideoShare.isValidBlob(file, hash)) {
                 file.inputStream().use { input ->
                     input.channel.position(offset)
                     val buf = ByteArray(65536)
