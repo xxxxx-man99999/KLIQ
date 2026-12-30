@@ -28,20 +28,26 @@ object VideoShare {
     @JvmStatic
     var channel: Channel? = null
 
-    // A visible token, because post HTML is sanitised and comments are lost
     private val TOKEN =
         Regex("\\[kliq-video:([0-9a-f]{64}):([0-9a-f]{64}):([0-9]{1,12})]")
+
     private val busy = HashSet<String>()
 
     @JvmStatic
-    fun token(node: String, hash: String, size: Long) =
-        "[kliq-video:$node:$hash:$size]"
+    fun token(node: String, hash: String, size: Long): String {
+        require(node.matches(Regex("[0-9a-f]{64}")))
+        require(hash.matches(Regex("[0-9a-f]{64}")))
+        require(size > 0)
+        return "[kliq-video:$node:$hash:$size]"
+    }
 
     @JvmStatic
     fun parse(text: String): Ref? {
         val m = TOKEN.find(text) ?: return null
-        val (node, hash, size) = m.destructured
-        return Ref(node, hash, size.toLong(), text.removeRange(m.range))
+        val (node, hash, encodedSize) = m.destructured
+        val size = encodedSize.toLongOrNull() ?: return null
+        if (size <= 0) return null
+        return Ref(node, hash, size, text.removeRange(m.range))
     }
 
     @JvmStatic
@@ -53,12 +59,12 @@ object VideoShare {
     @Throws(IOException::class)
     fun add(ctx: Context, uri: Uri): android.util.Pair<String, Long> {
         val dir = File(ctx.filesDir, "kliq_videos")
-        dir.mkdirs()
+        if (!dir.isDirectory && !dir.mkdirs()) throw IOException("Cannot create video directory")
         val tmp = File.createTempFile("import", ".tmp", dir)
         try {
             val digest = MessageDigest.getInstance("SHA-256")
             val input = ctx.contentResolver.openInputStream(uri)
-                ?: throw IOException()
+                ?: throw IOException("Cannot open selected video")
             input.use { i ->
                 tmp.outputStream().use { o ->
                     val buf = ByteArray(65536)
@@ -72,7 +78,12 @@ object VideoShare {
             }
             val hash = hex(digest.digest())
             val size = tmp.length()
-            if (size == 0L || !tmp.renameTo(file(ctx, hash))) throw IOException()
+            if (size <= 0) throw IOException("Selected video is empty")
+            val target = file(ctx, hash)
+            if (target.exists() && !target.delete()) {
+                throw IOException("Cannot replace an invalid cached video")
+            }
+            if (!tmp.renameTo(target)) throw IOException("Cannot store selected video")
             return android.util.Pair(hash, size)
         } finally {
             tmp.delete()
@@ -82,37 +93,54 @@ object VideoShare {
     /** Returns the local copy, fetching it first if needed. Blocking. */
     @JvmStatic
     fun get(ctx: Context, ref: Ref): File? {
+        if (ref.size <= 0 || !ref.node.matches(Regex("[0-9a-f]{64}")) ||
+            !ref.hash.matches(Regex("[0-9a-f]{64}"))) return null
+
         val done = file(ctx, ref.hash)
-        if (done.length() == ref.size) return done
+        if (done.isFile && done.length() == ref.size && matchesHash(done, ref.hash)) {
+            return done
+        }
+        if (done.exists() && !done.delete()) return null
+
         val c = channel ?: return null
         synchronized(busy) { if (!busy.add(ref.hash)) return null }
         try {
-            done.parentFile?.mkdirs()
-            // A partial file is kept, so the next try resumes it
+            done.parentFile?.let {
+                if (!it.isDirectory && !it.mkdirs()) return null
+            }
+            // Keep a partial file so the next attempt can resume from its length.
             val part = File(done.path + ".part")
             if (part.length() > ref.size) part.delete()
-            if (ref.size - part.length() > done.parentFile!!.usableSpace) {
-                return null
-            }
+            if (ref.size - part.length() > done.parentFile!!.usableSpace) return null
             if (!c.fetch(ref.node, ref.hash, ref.size, part)) return null
-            val digest = MessageDigest.getInstance("SHA-256")
-            part.inputStream().use { i ->
-                val buf = ByteArray(65536)
-                while (true) {
-                    val n = i.read(buf)
-                    if (n == -1) break
-                    digest.update(buf, 0, n)
-                }
-            }
-            if (hex(digest.digest()) != ref.hash || !part.renameTo(done)) {
+            if (part.length() != ref.size || !matchesHash(part, ref.hash)) {
                 part.delete()
                 return null
             }
+            if (!part.renameTo(done)) return null
             return done
         } catch (e: IOException) {
             return null
         } finally {
             synchronized(busy) { busy.remove(ref.hash) }
+        }
+    }
+
+    private fun matchesHash(file: File, expected: String): Boolean {
+        if (!file.isFile) return false
+        return try {
+            val digest = MessageDigest.getInstance("SHA-256")
+            file.inputStream().use { input ->
+                val buf = ByteArray(65536)
+                while (true) {
+                    val n = input.read(buf)
+                    if (n == -1) break
+                    digest.update(buf, 0, n)
+                }
+            }
+            hex(digest.digest()) == expected
+        } catch (e: IOException) {
+            false
         }
     }
 
