@@ -126,6 +126,13 @@ object VideoShare {
         }
     }
 
+    /** Verifies a stored blob before it is served to another contact. */
+    @JvmStatic
+    fun isValidBlob(file: File, expected: String): Boolean {
+        if (!expected.matches(Regex("[0-9a-f]{64}"))) return false
+        return matchesHash(file, expected)
+    }
+
     private fun matchesHash(file: File, expected: String): Boolean {
         if (!file.isFile) return false
         return try {
