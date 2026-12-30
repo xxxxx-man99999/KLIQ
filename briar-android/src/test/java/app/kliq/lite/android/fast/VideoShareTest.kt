@@ -21,6 +21,21 @@ class VideoShareTest {
     }
 
     @Test
+    fun validatesContentAddressBeforeServing() {
+        val file = java.io.File.createTempFile("kliq-video-test", ".blob")
+        try {
+            file.writeBytes("video-bytes".toByteArray())
+            val digest = java.security.MessageDigest.getInstance("SHA-256")
+                .digest(file.readBytes()).joinToString("") { "%02x".format(it) }
+            assertEquals(true, VideoShare.isValidBlob(file, digest))
+            assertEquals(false, VideoShare.isValidBlob(file, "0".repeat(64)))
+            assertEquals(false, VideoShare.isValidBlob(file, "invalid"))
+        } finally {
+            file.delete()
+        }
+    }
+
+    @Test
     fun rejectsZeroSize() {
         assertNull(VideoShare.parse("[kliq-video:$node:$hash:0]"))
     }
